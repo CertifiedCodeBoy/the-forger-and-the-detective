@@ -15,6 +15,10 @@ export const en = {
     arxiv: 'arXiv, Dec 2019',
     why: 'The face generator behind our demo.',
   },
+  // S2 polaroid caption (HANDOFF §4.7).
+  s2: {
+    caption: 'G(z) — generated, not photographed.',
+  },
   // S3d card 4 (ADDENDUM_01 §E2). "attribute", per the final abstract: path length regularization
   // makes the generator easier to invert, so a generated image can be attributed to a network.
   s3d: {

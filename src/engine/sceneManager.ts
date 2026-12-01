@@ -54,6 +54,8 @@ export interface Ctx {
   layer: HTMLElement;
   stage: Stage;
   calm: boolean;
+  /** 'back' when the scene is entered by going back (it will be snapped to its end state). */
+  entry: 'forward' | 'back';
   /** Register a one-shot animation so Shift+→ / navigation can finish or kill it. */
   track<T extends gsap.core.Animation>(anim: T): T;
   /** Jump every tracked animation to its end. */
@@ -170,6 +172,7 @@ export class SceneManager {
       layer,
       stage,
       calm: flags.calm,
+      entry: this.state.entry,
       track: (anim) => {
         this.tracked.add(anim);
         return anim;
@@ -264,6 +267,20 @@ export class SceneManager {
       entry: 'forward',
       transitioning: false,
       grid: false,
+      mountKey: this.state.mountKey + 1,
+    });
+  }
+
+  /** Debug jump (?scene=&step=): mount a scene snapped to the end state of `step`. */
+  jumpTo(index: number, step: number): void {
+    const scene = this.scenes[index];
+    if (!scene) return;
+    this.killAll();
+    this.set({
+      index,
+      step: Math.max(0, Math.min(scene.steps, step)),
+      entry: step > 0 ? 'back' : 'forward',
+      transitioning: false,
       mountKey: this.state.mountKey + 1,
     });
   }

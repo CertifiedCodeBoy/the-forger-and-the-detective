@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type GUI from 'lil-gui';
+import { S2 } from '../fx/paperFlight';
+import { s2Scrub } from '../scenes/s02_warp';
 import { clock } from '../engine/clock';
 import type { NavState, SceneManager } from '../engine/sceneManager';
 import type { Stage } from '../engine/stage';
@@ -32,6 +34,11 @@ export function DebugHud({ mgr, st, stage }: { mgr: SceneManager; st: NavState; 
         if (key === 'lowfx') c.onChange(() => stage?.refreshPixelRatio());
       }
       g.add({ copy: () => copyText(JSON.stringify(fx, null, 2)) }, 'copy').name('copy JSON');
+      // S2 master timeline scrub (HANDOFF §4.7: scrubbable in debug).
+      const scrub = { t: 0 };
+      g.add(scrub, 't', 0, S2.total, 0.01)
+        .name('scrub S2 t')
+        .onChange((v: number) => s2Scrub.tl?.pause().time(v));
       gui.current = g;
     });
     return () => {

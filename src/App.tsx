@@ -4,6 +4,7 @@ import { Stage } from './engine/stage';
 import { clock } from './engine/clock';
 import { bindCursorHide, bindKeys, toggleFullscreen } from './engine/keys';
 import { flags } from './fx/fx.config';
+import { currentFlight, loadFlight } from './fx/paperFlight';
 import { Letterbox } from './ui/Letterbox';
 import { DebugHud, SceneGrid, ScreenOverlay } from './ui/Hud';
 import { Timer } from './ui/Timer';
@@ -11,10 +12,13 @@ import { ManifestErrorOverlay } from './demo/DemoDashboard';
 import { useManifest } from './demo/store';
 import { s00 } from './scenes/s00_title';
 import { s01 } from './scenes/s01_paperA';
+import { s02 } from './scenes/s02_warp';
 import { s07 } from './scenes/s07_demo';
 
-// Scene order. S2–S6 and S8 join at later checkpoints.
-const mgr = new SceneManager([s00, s01, s07]);
+// Scene order. S3–S6 and S8 join at later checkpoints.
+const mgr = new SceneManager([s00, s01, s02, s07]);
+/** Scenes that show the paper-flight layer on the stage. */
+const FLIGHT_SCENES = new Set(['S1', 'S2']);
 
 export function App() {
   const st = useSyncExternalStore(mgr.subscribe, mgr.getState);
@@ -37,6 +41,12 @@ export function App() {
     setStage(s);
     const off = clock.add(() => s.render());
     clock.start();
+    // Preload the paper flight (score, textures, atlases) while S0 is up.
+    loadFlight(s).catch((e: unknown) => console.error('[PaperFlight]', e));
+    // Debug jump: ?scene=S2&step=0&t=3.5&hold=1 (see fx.config.ts).
+    const j = flags.jump.scene;
+    const at = j ? mgr.scenes.findIndex((x) => x.id.toLowerCase() === j.toLowerCase()) : -1;
+    if (at > 0) mgr.jumpTo(at, flags.jump.step);
     return () => {
       off();
       s.dispose();
@@ -50,6 +60,13 @@ export function App() {
     const bg = getComputedStyle(html).getPropertyValue('--bg').trim();
     stage?.setBackground(bg || '#ffffff');
   }, [scene.act, stage]);
+
+  // Paper flight only lives in S1/S2; every other scene gets a clean, fully opaque stage.
+  useLayoutEffect(() => {
+    if (!stage || FLIGHT_SCENES.has(scene.id)) return;
+    currentFlight()?.setVisible(false);
+    stage.renderer.domElement.style.opacity = '1';
+  }, [scene.id, stage]);
 
   // 3) Enter the scene each time its layer (re)mounts.
   useLayoutEffect(() => {

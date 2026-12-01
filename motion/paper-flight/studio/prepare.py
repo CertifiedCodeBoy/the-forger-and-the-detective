@@ -54,12 +54,14 @@ def layout(page):
     title_d = title_w*1.3/VIEW_W
     title_h_pt = title_d*VIEW_H*(PAGE_W/2)
     title_focus = local((title[0]+title[2])/2, (title[1]+title[3])/2-(.576-.5)*title_h_pt)
-    # Abstract hold (frames 288/306): fit the column with distance 1.45 x column width;
-    # the heading sits 13.8% below the top of the frame.
+    # Abstract hold (frames 288/306): the column fills 55% of the frame width and sits right of
+    # centre (its centre at 70% of the width), leaving the left of the frame for S1's info lines.
+    # The heading sits 13.8% below the top of the frame.
     col_w = (col_x1-col_x0)/(PAGE_W/2)
-    abs_d = col_w*1.45
+    abs_d = col_w/(.55*VIEW_W)
     abs_h_pt = abs_d*VIEW_H*(PAGE_W/2)
-    abs_focus = local(col_cx, head_y+(.5-.138)*abs_h_pt)
+    abs_w_pt = abs_d*VIEW_W*(PAGE_W/2)
+    abs_focus = local(col_cx-.20*abs_w_pt, head_y+(.5-.138)*abs_h_pt)
     # Dive / glyph-release target: column centre, 70 pt under the heading (inside the abstract body).
     target_pt = (col_cx, head_y+70.4)
     return dict(title_bbox=title, title_focus=title_focus, title_dist=title_d,
@@ -252,4 +254,10 @@ if __name__ == "__main__":
                 # PDF-point landmarks that must be in frame at the title and abstract holds (check_scene.py).
                 landmarks={"224":[[t[0],t[1]],[t[2],t[3]]], "288":[[c0,geo["heading_y"]],[c1,geo["heading_y"]]]})
     (ASSETS/"score.js").write_text("window.SHOT = "+json.dumps(data,separators=(",",":"))+";\n",encoding="utf-8")
+    # The presentation app reads the same score and textures (HANDOFF §4.7a, "Port into the app").
+    app = ROOT.parents[1] / "public" / "paper" / "flight"
+    app.mkdir(parents=True, exist_ok=True)
+    (app/"score.json").write_text(json.dumps(data,separators=(",",":")),encoding="utf-8")
+    for name in ("page.png","lifted.png","fibers.jpg"):
+        (app/name).write_bytes((ASSETS/name).read_bytes())
     print(f"Prepared page one and {len(ink)} individually registered letters.")

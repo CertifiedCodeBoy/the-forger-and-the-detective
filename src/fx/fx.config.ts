@@ -1,21 +1,29 @@
-// Knobs (HANDOFF §4.7) + URL flags (§4.3).
-// Override any knob from the URL: ?warp.speedMax=30. Live-edit with the D panel.
+// Knobs (HANDOFF §4.7, adapted to the score-driven port of §4.7a) + URL flags (§4.3).
+// Override any knob from the URL: ?sway.rollDeg=0.8 or ?upg.dof=0. Live-edit with the D panel.
+// Distances are in score units (page width = 2). The from-scratch warp knobs (warp.speedMax/rampStart/
+// cruiseEnd, peel.*) are gone: the SHOT score now drives the fall, peel and dive.
 
 export const defaultKnobs = {
-  'warp.speedMax': 22,
-  'warp.rampStart': 2.0,
-  'warp.cruiseEnd': 5.2,
+  // the seven look upgrades of ADDENDUM_01 §C7, each switchable
+  'upg.motionBlur': true,
+  'upg.rimSheen': true,
+  'upg.contactShadow': true,
+  'upg.tunnel': true,
+  'upg.dof': true,
+  'upg.grain': true,
+  'upg.autoFrame': true,
+  // camera sway during the dive (roll ≤ 1.2°)
   'sway.yawDeg': 7,
   'sway.pitchDeg': 2.5,
   'sway.rollDeg': 1.2,
-  'peel.stagger': 1.2,
-  'peel.liftZ': 0.3,
-  'ambient.count': 8000,
-  'ambient.radiusMax': 7,
-  'fog.near': 4,
-  'fog.far': 45,
+  // ambient word tunnel
+  'ambient.count': 2400,
+  'ambient.radiusMax': 1.4,
+  'fog.near': 0.2,
+  'fog.far': 2.2,
   'streak.k': 0.06,
   'key.scale': 1.4,
+  // blank sheet → face
   'resolve.dur': 3.0,
   'noise.amp': 0.35,
   lowfx: false,
@@ -30,6 +38,9 @@ export interface Flags {
   calm: boolean;
   record: boolean;
   toy: 'replay' | 'live';
+  /** Debug only (not in HANDOFF §4.3): ?scene=S2&step=1&f=200&t=3.5&hold=1 jumps to a scene state
+   *  for reviewing and for the CP2 report stills. `f` = score frame (S1), `t` = seconds into S2. */
+  jump: { scene: string | null; step: number; f: number | null; t: number | null; hold: boolean };
 }
 
 function truthy(v: string | null): boolean {
@@ -61,6 +72,13 @@ function parse(search: string): { knobs: Knobs; flags: Flags } {
     calm: truthy(q.get('calm')) || Boolean(reduced),
     record: truthy(q.get('record')),
     toy: q.get('toy') === 'live' ? 'live' : 'replay',
+    jump: {
+      scene: q.get('scene'),
+      step: Number(q.get('step') ?? 0) || 0,
+      f: q.get('f') === null ? null : Number(q.get('f')),
+      t: q.get('t') === null ? null : Number(q.get('t')),
+      hold: truthy(q.get('hold')),
+    },
   };
   return { knobs, flags };
 }

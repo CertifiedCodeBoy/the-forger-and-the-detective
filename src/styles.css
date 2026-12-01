@@ -269,93 +269,101 @@ body.debug .todo-pdf {
   color: var(--muted);
 }
 
-/* ---------- S1 paper card ---------- */
-.s1 {
+/* ---------- S1 paper flight (HANDOFF §4.7a): the sheet is WebGL; only the info lines are DOM ---------- */
+.s1,
+.s2 {
   position: absolute;
   inset: 0;
 }
-.s1-card-wrap {
+.calm-snap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.s1-info {
+  position: absolute;
+  left: 96px;
+  top: 50%;
+  width: 520px;
+  transform: translateY(-50%);
+}
+.s1-info > * {
+  opacity: 0;
+}
+.s1-info .t {
+  margin: 0 0 28px;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.s1-info .a {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.s1-info .v {
+  margin: 0 0 36px;
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.s1-info .why {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.35;
+}
+.flight-missing {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 517.4px; /* 62% of 1080 at the PDF's page ratio, US Letter 612:792 */
-  height: 669.6px;
-  margin-left: -258.7px;
-  margin-top: -334.8px;
+  transform: translate(-50%, -50%);
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--warn);
 }
-.s1-breathe {
-  width: 100%;
-  height: 100%;
-  animation: breathe 2s ease-in-out infinite alternate;
+
+/* ---------- S2 polaroid (HANDOFF §4.7 t=11.0–11.6) ---------- */
+.polaroid {
+  position: absolute;
+  box-sizing: content-box;
+  background: #fff;
+  padding: 22px 22px 0;
+  margin: -22px 0 0 -22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  transform-origin: 50% 50%;
+  opacity: 0;
 }
-.calm .s1-breathe {
-  animation: none;
-}
-@keyframes breathe {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.012);
-  }
-}
-.s1-card {
-  width: 100%;
-  height: 100%;
-  background: var(--paper);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
-  transform: rotate(0.6deg);
-  overflow: hidden;
-}
-.s1-card img {
+.polaroid img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
-.s1-card .missing {
-  display: none;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
+.polaroid figcaption {
+  padding: 14px 0 22px;
   font-family: var(--mono);
-  font-size: 14px;
-  color: var(--warn);
+  font-size: 18px; /* spec says 14px; ADDENDUM §G CP3 sets an 18px floor for scene text (DEFAULT) */
+  line-height: 26px;
+  min-height: 52px;
+  color: #141414;
 }
-body.debug .s1-card .missing {
-  display: flex;
-}
-.s1-meta {
+.s2-video {
   position: absolute;
-  left: 120px;
-  top: 50%;
-  width: 560px;
-  transform: translateY(-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.s1-meta > * {
-  opacity: 0;
-}
-.s1-meta .t {
-  margin: 0 0 24px;
-  font-weight: 600;
-  font-size: 34px;
-  line-height: 1.2;
-}
-.s1-meta .a {
-  margin: 0 0 12px;
-  font-size: 24px;
-  line-height: 1.35;
-}
-.s1-meta .v {
-  margin: 0 0 32px;
-  font-family: var(--mono);
-  font-size: 18px;
-  color: var(--muted);
-}
-.s1-meta .why {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.4;
+.s2-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>");
 }
 
 /* ---------- S7 demo dashboard (HANDOFF §5) ----------
