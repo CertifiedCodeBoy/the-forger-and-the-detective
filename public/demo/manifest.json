@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "generators": [
+    {
+      "id": "sg2",
+      "name": "StyleGAN2",
+      "seen": true
+    },
+    {
+      "id": "diff",
+      "name": "Diffusion",
+      "seen": false
+    }
+  ],
+  "detectors": [
+    {
+      "id": "v1",
+      "name": "Baseline",
+      "aug": "none"
+    },
+    {
+      "id": "v2",
+      "name": "Robust",
+      "aug": "blur+jpeg p=0.5"
+    }
+  ],
+  "conditions": [
+    "clean",
+    "jpeg75",
+    "blur1.0"
+  ],
+  "samples": [
+    {
+      "id": "s001",
+      "src": "img/s001.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.084,
+        "v2": 0.172
+      }
+    },
+    {
+      "id": "s002",
+      "src": "img/s002.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.947,
+        "v2": 0.874
+      }
+    },
+    {
+      "id": "s003",
+      "src": "img/s003.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.361,
+        "v2": 0.548
+      }
+    },
+    {
+      "id": "s004",
+      "src": "img/s004.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.13,
+        "v2": 0.277
+      }
+    },
+    {
+      "id": "s005",
+      "src": "img/s005.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.991,
+        "v2": 0.999
+      }
+    },
+    {
+      "id": "s006",
+      "src": "img/s006.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.572,
+        "v2": 0.62
+      }
+    },
+    {
+      "id": "s007",
+      "src": "img/s007.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.05,
+        "v2": 0.074
+      }
+    },
+    {
+      "id": "s008",
+      "src": "img/s008.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.999,
+        "v2": 0.999
+      }
+    },
+    {
+      "id": "s009",
+      "src": "img/s009.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.545,
+        "v2": 0.66
+      }
+    },
+    {
+      "id": "s010",
+      "src": "img/s010.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.072,
+        "v2": 0.085
+      }
+    },
+    {
+      "id": "s011",
+      "src": "img/s011.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.748,
+        "v2": 0.934
+      }
+    },
+    {
+      "id": "s012",
+      "src": "img/s012.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.268,
+        "v2": 0.471
+      }
+    },
+    {
+      "id": "s013",
+      "src": "img/s013.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.224,
+        "v2": 0.32
+      }
+    },
+    {
+      "id": "s014",
+      "src": "img/s014.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.638,
+        "v2": 0.885
+      }
+    },
+    {
+      "id": "s015",
+      "src": "img/s015.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.358,
+        "v2": 0.515
+      }
+    },
+    {
+      "id": "s016",
+      "src": "img/s016.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.124,
+        "v2": 0.02
+      }
+    },
+    {
+      "id": "s017",
+      "src": "img/s017.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.975,
+        "v2": 0.917
+      }
+    },
+    {
+      "id": "s018",
+      "src": "img/s018.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.486,
+        "v2": 0.464
+      }
+    },
+    {
+      "id": "s019",
+      "src": "img/s019.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.001,
+        "v2": 0.105
+      }
+    },
+    {
+      "id": "s020",
+      "src": "img/s020.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.999,
+        "v2": 0.876
+      }
+    },
+    {
+      "id": "s021",
+      "src": "img/s021.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.386,
+        "v2": 0.43
+      }
+    },
+    {
+      "id": "s022",
+      "src": "img/s022.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.001,
+        "v2": 0.174
+      }
+    },
+    {
+      "id": "s023",
+      "src": "img/s023.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.999,
+        "v2": 0.952
+      }
+    },
+    {
+      "id": "s024",
+      "src": "img/s024.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.302,
+        "v2": 0.554
+      }
+    },
+    {
+      "id": "s025",
+      "src": "img/s025.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.122,
+        "v2": 0.239
+      }
+    },
+    {
+      "id": "s026",
+      "src": "img/s026.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.991,
+        "v2": 0.999
+      }
+    },
+    {
+      "id": "s027",
+      "src": "img/s027.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.518,
+        "v2": 0.296
+      }
+    },
+    {
+      "id": "s028",
+      "src": "img/s028.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.331,
+        "v2": 0.082
+      }
+    },
+    {
+      "id": "s029",
+      "src": "img/s029.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.99,
+        "v2": 0.97
+      }
+    },
+    {
+      "id": "s030",
+      "src": "img/s030.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.214,
+        "v2": 0.568
+      }
+    },
+    {
+      "id": "s031",
+      "src": "img/s031.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.226,
+        "v2": 0.237
+      }
+    },
+    {
+      "id": "s032",
+      "src": "img/s032.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.999,
+        "v2": 0.868
+      }
+    },
+    {
+      "id": "s033",
+      "src": "img/s033.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.271,
+        "v2": 0.36
+      }
+    },
+    {
+      "id": "s034",
+      "src": "img/s034.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "clean",
+      "scores": {
+        "v1": 0.173,
+        "v2": 0.001
+      }
+    },
+    {
+      "id": "s035",
+      "src": "img/s035.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.808,
+        "v2": 0.999
+      }
+    },
+    {
+      "id": "s036",
+      "src": "img/s036.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "clean",
+      "scores": {
+        "v1": 0.448,
+        "v2": 0.57
+      }
+    },
+    {
+      "id": "s037",
+      "src": "img/s037.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.366,
+        "v2": 0.261
+      }
+    },
+    {
+      "id": "s038",
+      "src": "img/s038.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.618,
+        "v2": 0.903
+      }
+    },
+    {
+      "id": "s039",
+      "src": "img/s039.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.386,
+        "v2": 0.541
+      }
+    },
+    {
+      "id": "s040",
+      "src": "img/s040.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.218,
+        "v2": 0.269
+      }
+    },
+    {
+      "id": "s041",
+      "src": "img/s041.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.701,
+        "v2": 0.957
+      }
+    },
+    {
+      "id": "s042",
+      "src": "img/s042.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.27,
+        "v2": 0.572
+      }
+    },
+    {
+      "id": "s043",
+      "src": "img/s043.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.196,
+        "v2": 0.402
+      }
+    },
+    {
+      "id": "s044",
+      "src": "img/s044.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.676,
+        "v2": 0.999
+      }
+    },
+    {
+      "id": "s045",
+      "src": "img/s045.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.268,
+        "v2": 0.491
+      }
+    },
+    {
+      "id": "s046",
+      "src": "img/s046.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.361,
+        "v2": 0.001
+      }
+    },
+    {
+      "id": "s047",
+      "src": "img/s047.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.69,
+        "v2": 0.778
+      }
+    },
+    {
+      "id": "s048",
+      "src": "img/s048.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.323,
+        "v2": 0.377
+      }
+    },
+    {
+      "id": "s049",
+      "src": "img/s049.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.276,
+        "v2": 0.001
+      }
+    },
+    {
+      "id": "s050",
+      "src": "img/s050.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.676,
+        "v2": 0.641
+      }
+    },
+    {
+      "id": "s051",
+      "src": "img/s051.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.073,
+        "v2": 0.51
+      }
+    },
+    {
+      "id": "s052",
+      "src": "img/s052.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.13,
+        "v2": 0.156
+      }
+    },
+    {
+      "id": "s053",
+      "src": "img/s053.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.661,
+        "v2": 0.641
+      }
+    },
+    {
+      "id": "s054",
+      "src": "img/s054.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "scores": {
+        "v1": 0.319,
+        "v2": 0.599
+      }
+    },
+    {
+      "id": "s055",
+      "src": "img/s055.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.001,
+        "v2": 0.194
+      }
+    },
+    {
+      "id": "s056",
+      "src": "img/s056.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.348,
+        "v2": 0.856
+      }
+    },
+    {
+      "id": "s057",
+      "src": "img/s057.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.336,
+        "v2": 0.419
+      }
+    },
+    {
+      "id": "s058",
+      "src": "img/s058.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.25,
+        "v2": 0.001
+      }
+    },
+    {
+      "id": "s059",
+      "src": "img/s059.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.511,
+        "v2": 0.785
+      }
+    },
+    {
+      "id": "s060",
+      "src": "img/s060.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.075,
+        "v2": 0.533
+      }
+    },
+    {
+      "id": "s061",
+      "src": "img/s061.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.285,
+        "v2": 0.214
+      }
+    },
+    {
+      "id": "s062",
+      "src": "img/s062.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.35,
+        "v2": 0.874
+      }
+    },
+    {
+      "id": "s063",
+      "src": "img/s063.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.503,
+        "v2": 0.455
+      }
+    },
+    {
+      "id": "s064",
+      "src": "img/s064.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.222,
+        "v2": 0.141
+      }
+    },
+    {
+      "id": "s065",
+      "src": "img/s065.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.736,
+        "v2": 0.97
+      }
+    },
+    {
+      "id": "s066",
+      "src": "img/s066.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.397,
+        "v2": 0.748
+      }
+    },
+    {
+      "id": "s067",
+      "src": "img/s067.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.222,
+        "v2": 0.25
+      }
+    },
+    {
+      "id": "s068",
+      "src": "img/s068.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.295,
+        "v2": 0.757
+      }
+    },
+    {
+      "id": "s069",
+      "src": "img/s069.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.206,
+        "v2": 0.603
+      }
+    },
+    {
+      "id": "s070",
+      "src": "img/s070.jpg",
+      "label": "real",
+      "generator": null,
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.001,
+        "v2": 0.122
+      }
+    },
+    {
+      "id": "s071",
+      "src": "img/s071.jpg",
+      "label": "fake",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.383,
+        "v2": 0.796
+      }
+    },
+    {
+      "id": "s072",
+      "src": "img/s072.jpg",
+      "label": "fake",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "scores": {
+        "v1": 0.332,
+        "v2": 0.291
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "detector": "v1",
+      "generator": "sg2",
+      "condition": "clean",
+      "acc": 1.0,
+      "ap": 1.0
+    },
+    {
+      "detector": "v1",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "acc": 1.0,
+      "ap": 1.0
+    },
+    {
+      "detector": "v1",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "acc": 0.6667,
+      "ap": 1.0
+    },
+    {
+      "detector": "v1",
+      "generator": "diff",
+      "condition": "clean",
+      "acc": 0.625,
+      "ap": 0.9605
+    },
+    {
+      "detector": "v1",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "acc": 0.5,
+      "ap": 0.6327
+    },
+    {
+      "detector": "v1",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "acc": 0.5833,
+      "ap": 0.8593
+    },
+    {
+      "detector": "v2",
+      "generator": "sg2",
+      "condition": "clean",
+      "acc": 1.0,
+      "ap": 1.0
+    },
+    {
+      "detector": "v2",
+      "generator": "sg2",
+      "condition": "jpeg75",
+      "acc": 1.0,
+      "ap": 1.0
+    },
+    {
+      "detector": "v2",
+      "generator": "sg2",
+      "condition": "blur1.0",
+      "acc": 1.0,
+      "ap": 1.0
+    },
+    {
+      "detector": "v2",
+      "generator": "diff",
+      "condition": "clean",
+      "acc": 0.7917,
+      "ap": 0.9936
+    },
+    {
+      "detector": "v2",
+      "generator": "diff",
+      "condition": "jpeg75",
+      "acc": 0.8333,
+      "ap": 0.9762
+    },
+    {
+      "detector": "v2",
+      "generator": "diff",
+      "condition": "blur1.0",
+      "acc": 0.75,
+      "ap": 1.0
+    }
+  ],
+  "armsRace": []
+}
