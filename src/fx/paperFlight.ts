@@ -63,9 +63,14 @@ const LEGACY_HOLDS: number[][] = [
 export const S2 = {
   peelFrom: 306, // S1 ends on the abstract hold at 306; S2 starts on the same frame (no jump)
   peelTo: 392, // Cut from the fiber approach straight into the pull-back
-  peelRate: 1.45,
+  diveFrom: 334,
+  peelRate: 0.57,
+  diveRate: 3.1,
+  get diveAt() {
+    return (this.diveFrom - this.peelFrom) / (FPS * this.peelRate);
+  },
   get peelDur() {
-    return (this.peelTo - this.peelFrom) / (FPS * this.peelRate);
+    return this.diveAt + (this.peelTo - this.diveFrom) / (FPS * this.diveRate);
   },
   pullDur: 0.54,
   noiseDur: 0.34,
@@ -722,7 +727,9 @@ export class PaperFlight {
   /** Render state for S2 at `t` seconds (peel → pull-back → noise → resolve). */
   setS2(t: number): void {
     this.s2 = t;
-    const f = Math.min(S2.peelTo, S2.peelFrom + t * FPS * S2.peelRate);
+    const f = t < S2.diveAt
+      ? S2.peelFrom + t * FPS * S2.peelRate
+      : Math.min(S2.peelTo, S2.diveFrom + (t - S2.diveAt) * FPS * S2.diveRate);
     this.frame = f;
     this.compose(f, t);
   }

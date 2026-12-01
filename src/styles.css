@@ -801,7 +801,7 @@ body.debug .todo-pdf {
 }
 .duel-exhibit { position: absolute; left: 866px; margin-left: -640px; top: 423px; width: 188px; height: 230px; }
 .duel-print {
-  background: #fff; padding: 12px 11px; transform: rotate(1.5deg);
+  background: #fff; padding: 12px 11px;
   text-align: center; box-shadow: 0 15px 35px #0002;
 }
 .duel-print img { width: 166px; height: 166px; display: block; object-fit: cover; }
@@ -814,25 +814,14 @@ body.debug .todo-pdf {
   animation: duel-stamp-in .16s ease-out both;
 }
 @keyframes duel-stamp-in { from { opacity: 0; transform: rotate(-10deg) scale(1.35); } }
-.duel-flames {
-  position: absolute; z-index: 1; left: -9px; right: -9px; bottom: 8px;
-  height: 108px; display: flex; align-items: end; opacity: 0; pointer-events: none;
-  filter: drop-shadow(0 0 12px #ff8c3d9e);
-}
-.duel-flames i {
-  flex: 1; margin-inline: -3px; border-radius: 75% 20% 60% 63%;
-  background: radial-gradient(ellipse at 50% 97%, #fff9d7 0%, #ffc25c 33%, #ff7528 62%, #bb3829 85%);
-  transform-origin: bottom center;
-}
-[data-duel-step='2'] .duel-flames i { animation: flame-sway 260ms ease-in-out 7 alternate both; }
-@keyframes flame-sway { from { transform: skewX(-15deg) scaleY(.7); } to { transform: skewX(16deg) scaleY(1.1); } }
+.duel-burn { position: absolute; inset: -88px auto auto -66px; z-index: 1; pointer-events: none; }
 .duel-feedback {
   position: absolute; left: 470px; right: 470px; bottom: 170px;
   display: flex; justify-content: center; gap: 24px; align-items: center;
   font-weight: 600; color: var(--real);
 }
 .duel-feedback span { font-size: 51px; line-height: 1; }
-.calm .duel-stamp, .calm .duel-flames i { animation: none; }
+.calm .duel-stamp { animation: none; }
 
 .case-reveal { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1700px; }
 .case-stage { width: 1450px; height: 565px; transform-style: preserve-3d; }

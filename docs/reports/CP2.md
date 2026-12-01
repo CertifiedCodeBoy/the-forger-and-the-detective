@@ -24,4 +24,4 @@ The title now stays fixed over falling letters. S1 starts with the paper outside
 
 ## Pacing follow-up
 
-The abstract-to-fiber-to-blank-sheet leg now takes about three seconds. The portrait and speaking cues finish appearing about 5.8 seconds after advancing from the abstract.
+The initial letter peel keeps its gentler pace. The accelerated fiber dive and pull-back take about 1.3 seconds combined, and the portrait and speaking cues finish about six seconds after advancing from the abstract.

@@ -8,7 +8,8 @@ import { motion, type SceneDef } from '../engine/sceneManager';
 
 const DRIFT_COUNT = 38;
 const HIDDEN_CHANT = 'SIUUU';
-const CHANT_DURATION = 7;
+const CHANT_DURATION = 16;
+const CHANT_DELAYS = [-3.6, -11.6] as const;
 
 function rng(seed: number): () => number {
   let s = seed >>> 0;
@@ -24,7 +25,7 @@ function rng(seed: number): () => number {
 const driftLetters = (() => {
   const r = rng(11);
   const pool = en.title.replace(/[^A-Za-z]/g, '');
-  const background = Array.from({ length: DRIFT_COUNT - HIDDEN_CHANT.length }, (_, i) => ({
+  const background = Array.from({ length: DRIFT_COUNT - HIDDEN_CHANT.length * CHANT_DELAYS.length }, (_, i) => ({
     key: i,
     c: pool[Math.floor(r() * pool.length)] ?? 'G',
     x: r() * 1820 + 20,
@@ -36,17 +37,19 @@ const driftLetters = (() => {
     stillY: r() * 980,
   }));
   // Match position, phase and fall speed so the letters travel as one row.
-  const chant = Array.from(HIDDEN_CHANT, (c, index) => ({
-    key: background.length + index,
-    c,
-    x: 1420 + index * 38,
-    size: 44,
-    dx: -24,
-    rot: 0,
-    dur: CHANT_DURATION,
-    delay: -1.6,
-    stillY: 118,
-  }));
+  const chant = CHANT_DELAYS.flatMap((delay, row) =>
+    Array.from(HIDDEN_CHANT, (c, index) => ({
+      key: background.length + row * HIDDEN_CHANT.length + index,
+      c,
+      x: 1420 + index * 38,
+      size: 44,
+      dx: -24,
+      rot: 0,
+      dur: CHANT_DURATION,
+      delay,
+      stillY: 118 + row * 780,
+    })),
+  );
   return [...background, ...chant];
 })();
 

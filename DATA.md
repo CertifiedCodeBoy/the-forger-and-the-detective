@@ -18,4 +18,4 @@ Synthetic faces only; real images appear only as samples from a properly license
 | `fake_unseen/test` | | | | |
 | `public/demo/hero_fake.png` | | | | |
 
-The face reveal uses a locally drawn synthetic illustration in `public/demo/hero_fake.png` until the experiment supplies its own generated sample.
+The face reveal and the burning exhibit use a synthetic portrait of a fictional adult produced with OpenAI Image Generation. The local asset is `public/demo/hero_fake.png` at 512 × 512. It is a presentation asset and was not used for training or evaluation. Replace it with the experiment portrait when exporting the real demo.
