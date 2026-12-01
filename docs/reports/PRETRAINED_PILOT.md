@@ -11,4 +11,4 @@ The cleaner teaching moment is that both checkpoints give the same clean diffusi
 
 Both checkpoints were trained on ProGAN. StyleGAN2 is the comparison reference. ADM diffusion is the second test family. The 10% and 50% labels describe the published training augmentation settings. These are uncalibrated scores and the sample is too small to rank detectors in general.
 
-The local export includes the full metrics matrix and source attribution. The published rehearsal still shows its 72 labeled mock samples. See the evaluation instructions under colab/README.md.
+The public measured replay includes all 72 image variants, the full metrics matrix and attribution for the 24 source portraits. The detector weights and raw inputs stay local. See the evaluation instructions under colab/README.md.

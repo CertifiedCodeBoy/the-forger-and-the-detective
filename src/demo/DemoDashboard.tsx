@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { en } from '../copy/en';
 import { flags } from '../fx/fx.config';
 import { generatorPair, type Manifest, type ManifestIssue, type Sample } from './schema';
-import { useManifest } from './store';
+import { DEMO_BASE, useManifest } from './store';
 import { classify, Tile } from './tile';
 import { Gauge } from './gauge';
 import { ElapsedClock } from '../ui/Timer';
@@ -174,7 +174,9 @@ function Dashboard({ m, talkStart, inactive }: { m: Manifest; talkStart: number 
         {m.detectors.map(d => <Option key={d.id} label={d.name} active={d.id === scan.detector} choose={() => select({detector:d.id})} />)}
       </Group>
       {evaluation && <p className="ev-eval-note">Trained on {evaluation.trainingGenerator}.
-        Measured on {evaluation.rows} source images.</p>}
+        Measured on {evaluation.rows} source images.{' '}
+        <a href={DEMO_BASE + 'data-sources.html'} target="_blank" rel="noreferrer">Data sources</a>
+      </p>}
     </aside>
     <section className="ev-exhibit">
       <div className="ev-slab"><p className="ev-idle" aria-live="polite">{narration}</p></div>

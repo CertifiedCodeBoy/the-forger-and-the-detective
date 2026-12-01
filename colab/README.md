@@ -1,6 +1,6 @@
 # Pretrained detector evaluation
 
-The rehearsal deployment uses mock data. This experiment runs inference with the two released CNNDetection ResNet-50 weights. Both were trained on ProGAN by the paper's authors, with blur and JPEG applied at 10% or 50%. In this evaluation, StyleGAN2 and diffusion are both outside the original training generator. The export identifies StyleGAN2 as the reference generator for comparison. The measured build uses the generator names and identifies ProGAN as the training source. The public rehearsal keeps the mock manifest.
+The deployment uses the measured replay. This experiment runs inference with the two released CNNDetection ResNet-50 weights. Both were trained on ProGAN by the paper's authors, with blur and JPEG applied at 10% or 50%. In this evaluation, StyleGAN2 and diffusion are both outside the original training generator. The export identifies StyleGAN2 as the reference generator for comparison. The measured build uses the generator names and identifies ProGAN as the training source.
 
 - [Paper authors' code and checkpoints](https://github.com/PeterWang512/CNNDetection)
 - [SIDBench checkpoint mirror and published checksums](https://huggingface.co/dkarageo/sidbench)

@@ -1,0 +1,146 @@
+[
+  {
+    "sample": "face-0000",
+    "source": "https://www.flickr.com/photos/cybershaman/3672176948/ \u2014 Cyber Shaman",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "b3bf86efd287f8ee9c7bab9718369e305a80a4983471620f33086d991d3a002e"
+  },
+  {
+    "sample": "face-0001",
+    "source": "https://www.flickr.com/photos/fotospresidencia_sv/39217060254/ \u2014 Presidencia El Salvador",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0",
+    "sha256": "6d33fc123f60fe6cb9852eeb743d6e3b643f24cd794bbb3205210a6a941a4bee"
+  },
+  {
+    "sample": "face-0002",
+    "source": "https://www.flickr.com/photos/76307347@N05/8338291193/ \u2014 vivekt08",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "26866923f38226bedfc817e8d80e2873b863589ec930091aab3a8705007856db"
+  },
+  {
+    "sample": "face-0003",
+    "source": "https://www.flickr.com/photos/mdgovpics/43508568351/ \u2014 Maryland GovPics",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "1e9688d6869112cb5887829621b6abe00987f08399d989cec6bafb13a18c5139"
+  },
+  {
+    "sample": "face-0004",
+    "source": "https://www.flickr.com/photos/quakecon/3923570806/ \u2014 QuakeCon",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "d70bb95e6e888076c0c61bac30477b32cd15632dab564651873874adba0dcc09"
+  },
+  {
+    "sample": "face-0005",
+    "source": "https://www.flickr.com/photos/11642572@N06/32417852272/ \u2014 Rodney Ee",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "54e231bb1f7dd448c1e76d9443980526e4404619838d48c2065e5adc1cc689f4"
+  },
+  {
+    "sample": "face-0006",
+    "source": "https://www.flickr.com/photos/diegogiannoni/3463430442/ \u2014 Diego Giannoni",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "edb3e4fd481449750e301640b9535b783da3e34af5330a9b43b060ea928bac1a"
+  },
+  {
+    "sample": "face-0007",
+    "source": "https://www.flickr.com/photos/cfccreates/8577115747/ \u2014 Canadian Film Centre",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "9defa03a7329925475d2978c17e8c9605f0d8dae40baa7fb8890fc2881dd79a1"
+  },
+  {
+    "sample": "face-0008",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000000-9785f590.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "9785f5907362ba2ea0af1a808ebae9b3bbab56900933e0fa91cda340512d8d17"
+  },
+  {
+    "sample": "face-0009",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000001-068b8dd7.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "068b8dd79a8033d98522fb8f2943323606ba74019d20aa593fc05ec80a3cb002"
+  },
+  {
+    "sample": "face-0010",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000002-4290a27a.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "4290a27af311aa924755e6d3b90e4abe7dc99a90dfa64f62143b417b0c077e86"
+  },
+  {
+    "sample": "face-0011",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000003-74d7428a.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "74d7428a65509f019594e8455ede810de0fd2580209d3a4b93e14e7ec0624acc"
+  },
+  {
+    "sample": "face-0012",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000004-073b0626.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "073b062669f40c7f196276c0b2aac18af292210464215103e3a48d55ad24ff10"
+  },
+  {
+    "sample": "face-0013",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000005-827afc4f.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "827afc4f7d494baae914278f33309f63c57b2ab6c2c34cd15830c51cfd315b86"
+  },
+  {
+    "sample": "face-0014",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000006-6d2aea8e.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "6d2aea8ed245e9d11a58ccc4428b85235292b8c95536a31440c78121e655b4cc"
+  },
+  {
+    "sample": "face-0015",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/stylegan2-ffhq-256/stylegan2-ffhq-256-000007-7474b9fc.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "7474b9fcfe08845cd7309e89f951c93372d58813f8bc8e35872e85934f024e17"
+  },
+  {
+    "sample": "face-0016",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000000-02991bfd.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "02991bfd33924a2d22e479b99d6c9cd3af2397d064f30b3797aea5591346c7c6"
+  },
+  {
+    "sample": "face-0017",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000001-2a9689e0.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "2a9689e080a9fb5b0d943712f495607369013e5efc7168450d91a724c1a53a84"
+  },
+  {
+    "sample": "face-0018",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000002-6d138551.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "6d138551fa42cabefe6059f7dadddc1ae9a0ca6c285b906af379c815b0650a35"
+  },
+  {
+    "sample": "face-0019",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000003-9371fb0b.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "9371fb0b9246a109b3945d66b1f4aa1fc67b398066125948cff6511dc385eac2"
+  },
+  {
+    "sample": "face-0020",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000004-7e5ae1f8.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "7e5ae1f8ed8696ba7d771f2f3c86105d65a4328ffe784b54d79f7ab87c359518"
+  },
+  {
+    "sample": "face-0021",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000005-30f5900b.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "30f5900be10b28604ad0932ab4ad6535ee112c6f4f96191871f00e7cf004e938"
+  },
+  {
+    "sample": "face-0022",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000006-b610a6f3.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "b610a6f3ae1bada943c014c686dcdb8fcad099e1c0c3bf354842eb46954cd3a2"
+  },
+  {
+    "sample": "face-0023",
+    "source": "https://huggingface.co/datasets/kaikaiyao/ffhq-image-attribution/resolve/main/images/adm-ffhq-256/adm-ffhq-256-000007-d9302256.png",
+    "license": "Research evaluation, subject to upstream model terms",
+    "sha256": "d930225629a60584400a15fedb2638c3c3c48a77b63b502648ec987b47180b4c"
+  }
+]
