@@ -50,7 +50,7 @@ export const s03a = {
     }
     const burn = { progress: 0 };
     ctx.track(gsap.to(burn, {
-      progress: 1, delay: 0.2, duration: 1.32, ease: 'power1.in',
+      progress: 1, delay: 0.2, duration: 1.7, ease: 'power1.in',
       onUpdate: () => drawPrintBurn(print, flames, burn.progress, burn.progress * 1.32),
     }));
   },
