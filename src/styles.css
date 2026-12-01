@@ -846,6 +846,7 @@ body.debug .todo-pdf {
 }
 .case-cover i::before { content: 'B'; }
 .case-paper {
+  visibility: hidden;
   position: relative; display: grid; align-content: center; gap: 44px;
   width: 100%; height: 100%; padding: 60px; background: #fff;
   box-shadow: 0 12px 24px #422f2260; transform: translateZ(1px);
