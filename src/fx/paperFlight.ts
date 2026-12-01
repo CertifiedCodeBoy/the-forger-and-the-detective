@@ -62,13 +62,13 @@ const LEGACY_HOLDS: number[][] = [
 /** S2 timeline (seconds). */
 export const S2 = {
   peelFrom: 306, // S1 ends on the abstract hold at 306; S2 starts on the same frame (no jump)
-  peelTo: 400, // glyph flight + dive + short fiber macro
-  peelRate: 0.57,
+  peelTo: 392, // Cut from the fiber approach straight into the pull-back
+  peelRate: 1.45,
   get peelDur() {
     return (this.peelTo - this.peelFrom) / (FPS * this.peelRate);
   },
-  pullDur: 1.2,
-  noiseDur: 0.6,
+  pullDur: 0.54,
+  noiseDur: 0.34,
   get resolveDur() {
     return fx['resolve.dur'];
   },
@@ -771,7 +771,7 @@ export class PaperFlight {
       fiber = p * p * (3 - 2 * p);
       sway = frame > 306 && frame < 374 ? Math.sin((Math.PI * (frame - 306)) / 68) : 0;
     } else {
-      // Pull-back (~1.2 s): from the fiber macro to flat-on above the blank sheet.
+      // Pull back from the fiber detail to the blank sheet.
       const k = Math.min(1, (t - S2.pullAt) / S2.pullDur);
       const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
       const [x = 0, y = 0, z = 0.012, d = 0.0085, tilt = 0, yaw = 90] = cam;

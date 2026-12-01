@@ -30,9 +30,9 @@ Use the quoted paragraphs as words you can say. The instructions in italics are 
 
 ### S3a · The two models
 
-*Advance. Point to the generated example, then the real-class example.*
+*Advance to send the print toward the discriminator. Advance again for the verdict and let the print burn away.*
 
-> The generator makes the fake example. The discriminator compares this kind of example with real images from the training dataset. As training goes on, the generator makes harder examples and the discriminator tries to get better at telling them apart. The discriminator here is part of GAN training. Later we’ll talk about a separate detector trained to recognize images from a generator.
+> Both models are looking at the same image. The generator wants the discriminator to score it as real. The discriminator sees a generated example and is trained to score it as fake. The score is feedback the generator uses to improve on its next training step. The fire is a visual cue for the fake verdict. Later we’ll look at a separate detector trained to spot generated images.
 
 ### S3b · The objective
 
@@ -42,11 +42,13 @@ Use the quoted paragraphs as words you can say. The instructions in italics are 
 
 ### S3c · A GAN in one dimension
 
-*Point to the legend. Press Space a few times and wait for the curves to move.*
+*Point to the orange and grey curves. Press Right once for the feedback beat and again to see the result. Space is optional if you want to demonstrate one extra batch.*
 
-> Think of the grey curve as the distribution of real training examples. The orange curve shows where the generator puts its samples. The blue curve shows how the discriminator scores points along this line. The little arrows show how numbers fed into the generator map to new positions.
->
-> Each time I press Space, the two models get another training batch. Watch the orange curve as it moves towards the grey curve. You can also see the blue curve change as the discriminator reacts. This toy example uses numbers on a line so we can watch the same training game we use for images.
+> Imagine each example is a number on the same line. The grey curve shows where real numbers tend to land. Orange shows what the generator is producing. At the start, those two groups are easy to tell apart.
+
+> The blue line below is the discriminator’s score. High means ‘looks real.’ The generator uses those scores as feedback and changes the numbers it makes.
+
+> Now look at the orange curve. It has moved towards the grey target. With both groups landing in almost the same place, the blue score is flatter. In this toy example, that’s what learning to imitate the real data looks like.
 
 ### S3d · What StyleGAN2 changed
 
@@ -73,12 +75,14 @@ Use the quoted paragraphs as words you can say. The instructions in italics are 
 
 ### S5 · The detector paper
 
+*Let the case file slide in and open before introducing the title.*
+
 > This paper asks whether a detector trained on one method of image generation can pick up clues that transfer to other methods. The title ends in “for now” because generation techniques keep changing.
 
 ### S6 · The study in five beats
 
-1. **Question.** *Point to the start and end of the diagram.* “Can we train with fake images from one generator, then catch images made by other generators that were left out of training?”
-2. **Setup.** *Trace the three blocks.* “The fake training images came from ProGAN. The model was an ImageNet-pretrained ResNet-50 fine-tuned on two classes, real and generated. The study then evaluated that detector on other CNN generators.”
+1. **Question.** *Point to the two training stacks as a batch enters the detector.* “Can we train with fake images from one generator, then catch images made by other generators that were left out of training?”
+2. **Setup.** *Point to the lock, then the fan of test generators.* “The fake training images came from ProGAN. The model was an ImageNet-pretrained ResNet-50 fine-tuned on two classes, real and generated. The study then evaluated that detector on other CNN generators.”
 3. **Blur and JPEG.** *Point to one pair of charts in Figure 5.* “Images often get blurred or compressed when they’re uploaded or shared. The authors added blur and JPEG compression during training, then tested how scores held up as those effects became stronger. Each chart is a different test set, so compare curves within a chart first.”
 4. **Generalization.** *Point across one row in Table 2.* “The columns are test generators. The rows compare training choices. The values are average precision, which summarizes how well the model ranks fake images above real ones across different thresholds. In many columns the augmented model does better, and the size of that benefit varies by generator.”
 5. **Takeaway.** *Point at the two rows in Figure 7.* “These heatmaps summarize the frequency patterns in real and generated images. They show that the types of visual detail can differ across datasets. The paper’s result is about CNN generators. Our demo asks what happens when the held-out examples come from diffusion, a different way of making images.”

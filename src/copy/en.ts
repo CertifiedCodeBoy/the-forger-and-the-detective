@@ -23,6 +23,33 @@ export const en = {
       { title: 'The detective', line: 'The discriminator learns to tell real examples from generated ones.' },
     ],
   },
+  s3a: {
+    title: 'One image, two goals',
+    generator: 'G · Generator',
+    discriminator: 'D · Discriminator',
+    goal: 'G wants D to score it as real.',
+    answer: 'D scores it as fake.',
+    stamp: 'FAKE',
+    feedback: 'D’s score gives G feedback for the next training step.',
+    generated: 'Generated face',
+  },
+  s3c: {
+    title: 'Can a GAN learn where the real examples are?',
+    target: 'Real examples',
+    generated: 'Generated examples',
+    detector: 'How real D thinks each number looks',
+    more: 'More common',
+    numberLine: 'Number line',
+    realScore: 'Looks real',
+    fakeScore: 'Looks fake',
+    beats: [
+      { title: 'Start with a bad guess', line: 'Imagine every image is just a number. G starts out making numbers mostly to the left. The real numbers cluster to the right.' },
+      { title: 'D gives G feedback', line: 'D learns to give higher realness scores near the real examples. G adjusts to make numbers that D is more likely to accept.' },
+      { title: 'Watch the orange curve move', line: 'After training, the orange curve nearly overlaps the grey target. D has a harder time telling the two sets apart.' },
+    ],
+    controls: '→ Next beat  ·  Space Train one batch',
+    unavailable: 'Training replay unavailable.',
+  },
   // S3d card 4 (ADDENDUM_01 §E2). "attribute", per the final abstract: path length regularization
   // makes the generator easier to invert, so a generated image can be attributed to a network.
   s3d: {
@@ -39,13 +66,22 @@ export const en = {
   },
   // S5 title card, Part B (ADDENDUM_01 §E4).
   s5: {
+    dossier: 'Detector case file',
     title: 'CNN-generated images are surprisingly easy to spot… for now',
     citation: 'Wang et al., CVPR 2020 (oral)',
     arxiv: 'arXiv 1912.11035',
   },
   // S6 last line, Part B (ADDENDUM_01 §E5). Static text, then straight into the demo.
   s6: {
-    flow: ['Real images + ProGAN images', 'ResNet-50', 'Real / generated score'],
+    sorter: {
+      real: 'Real images',
+      progan: 'ProGAN fakes',
+      training: 'Training',
+      locked: 'Weights frozen',
+      detector: 'ResNet-50',
+      testing: 'Testing on unseen generators',
+      examples: ['StyleGAN', 'BigGAN', 'CycleGAN'],
+    },
     augmentationFigure: 'Figure 5 · Robustness to blur and JPEG',
     frequencyFigure: 'Figure 7 · Average frequency patterns across datasets',
     beats: [

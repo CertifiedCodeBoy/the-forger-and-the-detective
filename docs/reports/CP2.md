@@ -21,3 +21,7 @@ next:   CP3 continues with GAN beats and the Act II handoff.
 ## Opening revisions after review
 
 The title now stays fixed over falling letters. S1 starts with the paper outside the frame and begins the fall on entry. The sheet tilts and twists in a fixed wide shot, settles against the plane, then the camera approaches the title. One more advance goes to the abstract. The S2 passage into the paper uses 57% of the former playback speed. The two short speaking cues appear beside the portrait when it resolves.
+
+## Pacing follow-up
+
+The abstract-to-fiber-to-blank-sheet leg now takes about three seconds. The portrait and speaking cues finish appearing about 5.8 seconds after advancing from the abstract.

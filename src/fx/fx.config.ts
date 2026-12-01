@@ -24,7 +24,7 @@ export const defaultKnobs = {
   'streak.k': 0.06,
   'key.scale': 1.4,
   // blank sheet → face
-  'resolve.dur': 3.0,
+  'resolve.dur': 1.85,
   'noise.amp': 0.35,
   lowfx: false,
 };

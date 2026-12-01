@@ -15,3 +15,5 @@ next:   CP5 on the presentation laptop and projector. Verify frame rates, run th
 ## Visual revisions after review
 
 Paper B uses a perspective entrance for its setup diagram and figures. Figure 5 illustrates blur and JPEG robustness, Table 2 remains the generalization evidence, and Figure 7 illustrates frequency patterns. The scene-by-scene speaking script is in docs/PRESENTER_SCRIPT.md, including click cues and mock-versus-measured demo wording.
+
+The forger slide now has two advances: send the image for scoring, then stamp it fake and burn the paper exhibit. The Paper B handoff reveals the original title block inside a 3D case file. The next scene animates training batches and fans out the unseen test generators beside the frozen detector.

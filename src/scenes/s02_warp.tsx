@@ -5,7 +5,7 @@ import { flags } from '../fx/fx.config';
 import { calmCrossfade, currentFlight, loadFlight, S2, type PaperFlight } from '../fx/paperFlight';
 
 // S2 the hook (HANDOFF §4.7 + §4.7a, ADDENDUM_01 §C6). Starts on S1's last frame (306), so the click
-// shows no jump. One master timeline: glyph peel + ambient tunnel + fiber macro (306→400), ~1.2 s
+// shows no jump. One master timeline: glyph peel + ambient tunnel + fiber macro (306→392), then a quick
 // pull-back to the flat blank sheet, pencil noise, face resolve, then the DOM polaroid.
 // The next click slides the polaroid to the left third at scale .55 and S3a takes over.
 

@@ -7,10 +7,8 @@ import { motion, type SceneDef } from '../engine/sceneManager';
 // S0 Title (HANDOFF §4.6). Idle: faint drifting letters. One click → title exits up → S1.
 
 const DRIFT_COUNT = 38;
-const HIDDEN_CHANT = 'SUIIIII';
-const CHANT_DURATION = 16;
-const CHANT_GAP = 0.95;
-const CHANT_HEAD_START = 3.4;
+const HIDDEN_CHANT = 'SIUUU';
+const CHANT_DURATION = 7;
 
 function rng(seed: number): () => number {
   let s = seed >>> 0;
@@ -37,18 +35,17 @@ const driftLetters = (() => {
     delay: -r() * 16,
     stillY: r() * 980,
   }));
-  // Keep one shared fall speed. Release each glyph a little later so it
-  // reads in order at any fixed point in the lane, even across repeats.
+  // Match position, phase and fall speed so the letters travel as one row.
   const chant = Array.from(HIDDEN_CHANT, (c, index) => ({
     key: background.length + index,
     c,
-    x: 260 + (r() - 0.5) * 34,
-    size: 37 + r() * 18,
-    dx: -18,
-    rot: (r() - 0.5) * 14,
+    x: 1420 + index * 38,
+    size: 44,
+    dx: -24,
+    rot: 0,
     dur: CHANT_DURATION,
-    delay: index * CHANT_GAP - CHANT_HEAD_START,
-    stillY: r() * 980,
+    delay: -1.6,
+    stillY: 118,
   }));
   return [...background, ...chant];
 })();
