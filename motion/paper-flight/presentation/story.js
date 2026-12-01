@@ -68,7 +68,8 @@
     for(const g of window.SHOT.ink){
       const t=clamp((f-g.start)/(g.end-g.start),0,1)**2;
       const gx=g.x/306-1,gy=(396-g.y)/306;
-      const x=gx+((gx+.42157)*.36+g.drift)*t,y=gy+(gy-.37582)*.34*t,z=.01248+g.rise*t;
+      const [tx,ty]=window.SHOT.target;
+      const x=gx+((gx-tx)*.36+g.drift)*t,y=gy+(gy-ty)*.34*t,z=.01248+g.rise*t;
       const p=project(x,y,z);
       if(!p||p[0]<-w*.3||p[0]>w*1.3||p[1]<-h*.3||p[1]>h*1.3)continue;
       const yaw=g.yaw+g.turn*t*.38,sz=g.size/306;

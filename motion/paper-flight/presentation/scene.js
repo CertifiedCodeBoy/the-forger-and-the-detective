@@ -29,7 +29,7 @@
   attribute vec3 atlasPoint;
   uniform int kind;
   uniform vec3 pos, rot, camera, focus;
-  uniform vec2 size, bend;
+  uniform vec2 size, bend, target;
   uniform float angle, aspect, cameraYaw, nearClip, frameNumber;
   varying vec2 uv;
   varying vec3 world, normal;
@@ -59,7 +59,7 @@
       float t=clamp((frameNumber-flight.x)/(flight.y-flight.x),0.,1.);
       t*=t;
       vec2 start=glyphOrigin.xy;
-      vec3 g=vec3(start+vec2((start.x+.42157)*.36+atlasPoint.z,(start.y-.37582)*.34)*t,.01248+flight.w*t);
+      vec3 g=vec3(start+vec2((start.x-target.x)*.36+atlasPoint.z,(start.y-target.y)*.34)*t,.01248+flight.w*t);
       float spin=flight.z*t;
       vec3 offset=rotateXYZ(vec3(a*glyphOrigin.z,0.),vec3(spin*.63,spin,glyphOrigin.w+spin*.38));
       g+=offset;
@@ -79,6 +79,7 @@
   uniform sampler2D art;
   uniform sampler2D fiberArt;
   uniform float fiberReveal;
+  uniform vec2 target;
   uniform vec3 sheetPos;
   uniform float yaw, airy;
   varying vec2 uv;
@@ -102,7 +103,7 @@
     }
     vec3 paper=texture2D(art,uv).rgb;
     if(kind==1 && fiberReveal>0.)
-      paper*=mix(vec3(1.),texture2D(fiberArt,(vec2(world.y,-world.x)-vec2(-.42157,.37582))/.0075).rgb,fiberReveal);
+      paper*=mix(vec3(1.),texture2D(fiberArt,(vec2(world.y,-world.x)-target)/.0075).rgb,fiberReveal);
     if(kind==1 && !gl_FrontFacing)paper=vec3(.968,.968,.96);
     float light=dot(normalize(normal),normalize(vec3(-.61,.35,.9)));
     float shade=clamp(.82+.221*light,.73,1.00);
@@ -125,7 +126,7 @@
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const u={};
-    for (const k of ["kind","pos","rot","camera","size","bend","angle","aspect","art","sheetPos","yaw","cameraYaw","nearClip","frameNumber","fiberArt","fiberReveal"]) u[k]=gl.getUniformLocation(program,k);
+    for (const k of ["kind","pos","rot","camera","size","bend","angle","aspect","art","sheetPos","yaw","cameraYaw","nearClip","frameNumber","fiberArt","fiberReveal","target"]) u[k]=gl.getUniformLocation(program,k);
     const attr=gl.getAttribLocation(program,"a");
     gl.enableVertexAttribArray(attr);
     gl.enable(gl.DEPTH_TEST);
@@ -212,6 +213,8 @@
       gl.depthMask(true);
       for(const [id] of bindings)gl.disableVertexAttribArray(id);
     }
+    // Dive point computed from the PDF by studio/prepare.py.
+    gl.uniform2fv(u.target,score.target);
     const zero=[0,0,0];
     function draw(kind,m,tex,p,r,size){
       gl.uniform1i(u.kind,kind);gl.uniform3fv(u.pos,p);gl.uniform3fv(u.rot,r);gl.uniform2fv(u.size,size);

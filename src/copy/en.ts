@@ -5,13 +5,58 @@ export const en = {
   title: 'The Forger & The Detective',
   thesis:
     "A GAN trains a detective alongside its forger. The real world doesn't — it meets forgers it has never seen.",
-  // Copied from assets/paper.pdf page 1 (arXiv v2 header). Authors left out on purpose; `why` still to fill.
+  // S1 info lines (ADDENDUM_01 §E1). Title/authors/affiliation from assets/paper.pdf page 1;
+  // venue and arXiv date from ADDENDUM_01 §B. `why` (one line from the PDF) still to fill.
   paperA: {
     title: 'Analyzing and Improving the Image Quality of StyleGAN',
-    venue: 'arXiv:1912.04958v2 [cs.CV]',
-    year: '2020',
+    authors: 'Tero Karras, Samuli Laine, Miika Aittala, Janne Hellsten, Jaakko Lehtinen, Timo Aila',
+    affiliation: 'NVIDIA',
+    venue: 'CVPR 2020',
+    arxiv: 'arXiv, Dec 2019',
     why: '',
   },
+  // S3d card 4 (ADDENDUM_01 §E2). "attribute", per the final abstract: path length regularization
+  // makes the generator easier to invert, so a generated image can be attributed to a network.
+  s3d: {
+    card4: {
+      title: 'Path length regularization, no progressive growing',
+      line: 'The generator becomes easier to invert, so a generated image can be reliably attributed to a particular network.',
+    },
+  },
+  // S4 handoff (HANDOFF §4.6 + ADDENDUM_01 §E3): line, click-free caption, then the ink-flood line.
+  s4: {
+    line: 'It fools the detective it trained with.',
+    caption: 'Three weeks later, Wang et al. tested it.',
+    flood: '…who catches it in the wild?',
+  },
+  // S5 title card, Part B (ADDENDUM_01 §E4).
+  s5: {
+    citation: 'Wang et al., CVPR 2020 (oral)',
+    arxiv: 'arXiv 1912.11035',
+  },
+  // S6 last line, Part B (ADDENDUM_01 §E5). Static text, then straight into the demo.
+  s6: {
+    last: 'These detectors were built for CNN generators. Newer generators work differently: diffusion.',
+  },
+  // S8 wrap footnote (ADDENDUM_01 §E6). Small, but ≥ 18 px.
+  s8: {
+    footnote: 'Later work: Ricker et al. 2022 (arXiv 2210.14571); Bernabeu-Pérez et al. 2024 (arXiv 2409.14128).',
+  },
+  // Appendix B additions (ADDENDUM_01 §E7). Presenter notes only, never on a slide.
+  qa: [
+    {
+      q: "Aren't these papers outdated?",
+      a: 'They are the classic baselines (Dec 2019, CVPR 2020). Diffusion models now lead image synthesis, StyleGAN2 is still used in some fields, and GAN-trained detectors often miss diffusion images. Our demo tests exactly that gap.',
+    },
+    {
+      q: 'Does Wang et al. say detectors always work?',
+      a: 'No: it shows generalization across CNN generators is possible with augmentation, and the title says "for now".',
+    },
+    {
+      q: 'Why were the two papers a pair?',
+      a: 'Three weeks apart; Paper B tested StyleGAN2.',
+    },
+  ],
   demo: {
     header: 'Catch the fake',
     replay: 'Replay',

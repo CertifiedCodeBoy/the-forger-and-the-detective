@@ -32,12 +32,13 @@ function Card() {
 
 function View() {
   const p = en.paperA;
-  const venueYear = [p.venue, p.year].filter(Boolean).join(' · ');
+  const venue = [p.venue, p.arxiv].filter(Boolean).join(', first on ');
   return (
     <div className="s1">
       <div className="s1-meta">
         <Field className="t" value={p.title} />
-        <Field className="v" value={venueYear} />
+        <Field className="a" value={p.authors} />
+        <Field className="v" value={`${p.affiliation}. ${venue}`} />
         <Field className="why" value={p.why} />
       </div>
       <div className="s1-card-wrap">
