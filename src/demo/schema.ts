@@ -36,6 +36,7 @@ export const metricSchema = z.object({
 export const manifestSchema = z
   .object({
     version: z.literal(1),
+    mock: z.boolean().optional(),
     generators: z.array(generatorSchema).min(1),
     detectors: z.array(detectorSchema).min(1),
     conditions: z.array(z.string().min(1)).min(1),

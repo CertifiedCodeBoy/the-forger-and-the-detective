@@ -162,6 +162,7 @@ def main() -> None:
 
     manifest = {
         "version": 1,
+        "mock": True,
         "generators": GENERATORS,
         "detectors": DETECTORS,
         "conditions": CONDITIONS,

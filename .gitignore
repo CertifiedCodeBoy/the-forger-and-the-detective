@@ -16,3 +16,4 @@ motion/paper-flight/Paper Flight (DexWM reference).blend
 # regenerable from assets/paper.pdf via tools/extract_glyphs.py
 public/paper/*.png
 public/paper/*.json
+!public/paper/stylegan-architecture.png

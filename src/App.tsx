@@ -13,10 +13,16 @@ import { useManifest } from './demo/store';
 import { s00 } from './scenes/s00_title';
 import { s01 } from './scenes/s01_paperA';
 import { s02 } from './scenes/s02_warp';
+import { s03a } from './scenes/s03a_forgerDetective';
+import { s03b } from './scenes/s03b_game';
+import { s03c } from './scenes/s03c_toy';
+import { s03d } from './scenes/s03d_stylegan2';
+import { s03e } from './scenes/s03e_results';
+import { s04 } from './scenes/s04_handoff';
 import { s07 } from './scenes/s07_demo';
 
-// Scene order. S3–S6 and S8 join at later checkpoints.
-const mgr = new SceneManager([s00, s01, s02, s07]);
+// Scene order for the talk.
+const mgr = new SceneManager([s00, s01, s02, s03a, s03b, s03c, s03d, s03e, s04, s07]);
 /** Scenes that show the paper-flight layer on the stage. */
 const FLIGHT_SCENES = new Set(['S1', 'S2']);
 

@@ -690,3 +690,35 @@ body.debug .todo-pdf {
   font-weight: 900;
   color: var(--muted);
 }
+/* Part A presentation beats */
+.talk { position: absolute; inset: 0; padding: 90px 130px; display: grid; align-content: center; gap: 28px; font: 26px/1.35 var(--sans); }
+.talk h2, .talk h3, .talk p, .talk figure, .talk dl { margin: 0; }
+.talk h2 { font: 600 79px/1.05 var(--serif); }
+.talk h3 { font-size: 48px; }
+.talk-card { border: 2px solid var(--border); padding: 45px; background: var(--panel, var(--paper)); animation: talk-card-in 320ms ease both; }
+@keyframes talk-card-in { from { opacity: .4; transform: translateY(18px); } }
+.calm .talk-card { animation: none; }
+.gan-diagram, .gan-equation { margin: 35px 0; font: 500 39px/1.55 var(--mono); }
+.term { position: relative; white-space: nowrap; }
+.term.active { color: var(--real); }
+.term.active:last-child { color: var(--fake); }
+.term.active::after { position:absolute; content:''; inset:auto 0 -10px; background:currentColor; height:4px; transform-origin:left; animation: term-in 320ms ease both; }
+@keyframes term-in { from { transform:scaleX(0); } }
+.calm .term.active::after { animation: none; }
+.gan-duel { grid-template-columns: 1fr 1fr 1fr; gap: 22px; justify-items:center; align-items:center; padding: 0; }
+.gan-duel figure { display:grid; gap: 14px; padding:12px; background:#fff; box-shadow:0 10px 34px #0002; text-align:center; font: 500 22px var(--mono); }
+.gan-duel figure img { width:170px; height:170px; }
+.gan-duel .duel-forger { transform:rotate(1.5deg); color:var(--fake); }
+.gan-duel .duel-real { color:var(--real); animation: talk-card-in 320ms ease both; }
+.duel-detective { color:var(--real); display:grid; justify-items:center; gap:28px; font: 600 44px var(--mono); }
+.duel-detective span { display:block; border: 8px solid currentColor; width:66px; height:66px; border-radius:50%; position:relative; }
+.duel-detective span::after { content:''; width:42px; height:8px; background:currentColor; transform:rotate(45deg); position:absolute; left:43px; top:55px; }
+.gan-duel > p { position:absolute; text-align:center; bottom:170px; width:100%; }
+.toy-legend { display:flex; gap:32px; }
+.toy-legend b { color:var(--fake); }.toy-legend strong { color:var(--real); }
+.talk-figure { display:block; max-width:100%; max-height:540px; object-fit:contain; background:#fff; }
+.talk-results { display:flex; gap:28px; }
+.talk-results dd { margin: 0; font-size: 44px; }
+.handoff, .handoff-flood { place-content:center; text-align:center; }
+.handoff-flood { position:absolute; inset:0; display:grid; background:var(--bg); color:var(--text); clip-path:circle(0px at 50% 50%); }
+.handoff-flood h2 { opacity:0; }

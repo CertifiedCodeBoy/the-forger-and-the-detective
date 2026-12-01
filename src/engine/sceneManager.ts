@@ -56,6 +56,7 @@ export interface Ctx {
   calm: boolean;
   /** 'back' when the scene is entered by going back (it will be snapped to its end state). */
   entry: 'forward' | 'back';
+  readonly origin: { x: number; y: number };
   /** Register a one-shot animation so Shift+→ / navigation can finish or kill it. */
   track<T extends gsap.core.Animation>(anim: T): T;
   /** Jump every tracked animation to its end. */
@@ -111,6 +112,7 @@ export class SceneManager {
   private stage: Stage | null = null;
   private layer: HTMLElement | null = null;
   private ctx: Ctx | null = null;
+  private origin = { x: 960, y: 540 };
 
   constructor(scenes: SceneDef[]) {
     this.scenes = scenes;
@@ -173,6 +175,7 @@ export class SceneManager {
       stage,
       calm: flags.calm,
       entry: this.state.entry,
+      origin: this.origin,
       track: (anim) => {
         this.tracked.add(anim);
         return anim;
@@ -193,7 +196,8 @@ export class SceneManager {
   }
 
   // --- navigation ---
-  next(): void {
+  next(point?: { x: number; y: number }): void {
+    Object.assign(this.origin, point ?? { x: 960, y: 540 });
     const st = this.state;
     if (st.transitioning || !this.ctx) return;
     if (st.talkStart === null) this.set({ talkStart: performance.now() });
@@ -205,8 +209,11 @@ export class SceneManager {
       return;
     }
     if (st.index >= this.scenes.length - 1) return;
+    this.finishAll();
     this.set({ transitioning: true });
-    void Promise.resolve(scene.exit(this.ctx)).then(() => {
+    const exiting = this.ctx;
+    void Promise.resolve(scene.exit(exiting)).then(() => {
+      if (this.ctx !== exiting || !this.state.transitioning) return;
       this.killAll();
       this.set({
         index: this.state.index + 1,
