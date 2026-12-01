@@ -11,3 +11,8 @@ Thumbs.db
 motion/paper-flight/presentation/assets/
 motion/paper-flight/frames/
 motion/paper-flight/Paper Flight (StyleGAN2).blend
+# reference only, never shipped (ADDENDUM_01 §F)
+motion/paper-flight/Paper Flight (DexWM reference).blend
+# regenerable from assets/paper.pdf via tools/extract_glyphs.py
+public/paper/*.png
+public/paper/*.json

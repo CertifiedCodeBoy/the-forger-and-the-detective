@@ -103,8 +103,10 @@ Vite + React 18 + TypeScript (strict). three.js (vanilla, inside one `Stage` cla
 ```
 Advanced AI/                        (project root: E:\Project\Advanced AI)
   CLAUDE.md  AGENTS.md  DATA.md
-  docs/  HANDOFF.md  Teammate_Guide.pdf
-  assets/paper.pdf                 (user supplies Paper A)
+  docs/  HANDOFF.md  Teammate_Guide.pdf  Ahmed_Guide.pdf
+         papers/  stylegan2_1912.04958.pdf  wang2020_cnn_generated_images_1912.11035.pdf
+  motion/paper-flight/             (existing falling-paper study, copied in; see §4.7a)
+  assets/paper.pdf                 (copy of docs/papers/stylegan2_*.pdf; Paper A)
   public/
     fonts/  paper/  demo/  toy/  video/
   src/
@@ -191,9 +193,12 @@ Pure `#FFFFFF` only on the stage during the transition ("space"). Cards use `--p
 
 **S0 Title.** White stage. Title Newsreader 600 96px, tracking −0.02em. Words enter with 28ms stagger, translateY 24→0, opacity 0→1, 480ms. Under it: names from `credits.ts` + module + date, Plex Mono 18px, `--muted`. Idle: ~40 faint letters (opacity .08) drifting. Step 1: title exits up 40px + fade 280ms → S1.
 
-**S1 Paper A card.** Page 1 as a card, centered, 62% viewport height, shadow `0 24px 60px rgba(0,0,0,.14)`, 0.6° tilt, breathing scale 1.000↔1.012 over 4s. Step 1: title/authors/venue/year + one line "why it matters" appear left of the card, **text pulled from the PDF**, not from memory. Step 2: S2 begins (the card *is* the object the transition starts from; framing must match exactly).
+**S1 Paper A — the falling sheet (from `motion/paper-flight`, §4.7a).** Replaces the static card. Same white stage as S0.
+- Step 1 (click): the page falls in, swings, turns its edge and lands (score frames 1–180), then the camera turns and approaches the title (181–224). Ends on the title composition. About 9 s; `Shift+→` finishes it.
+- Step 2 (click): camera follows the left column to the abstract (225–288, reading hold; the hold can last forever). Title/authors/venue/year + one line "why it matters" appear beside it, **text pulled from the PDF**, not from memory.
+- Step 3 (click): S2 begins from this exact framing (no jump).
 
-**S2 Ink Warp + Resolve.** §5.7.
+**S2 Ink Warp + Resolve.** §4.7 (built on §4.7a).
 
 **S3 How GANs work (5 beats, one click each unless noted):**
 - **3a Forger vs Detective.** Polaroid (end of S2) sits left, labelled `G(z)`. A "REAL" photo enters right. Between them a magnifier glyph = D. Caption: "G wants to fool D. D wants to catch G." Generator = `--fake`, Discriminator = `--real`.
@@ -205,6 +210,38 @@ Pure `#FFFFFF` only on the stage during the transition ("space"). Cards use `--p
 **S4 Handoff.** Last line on white: "It fools the detective it trained with." Click → "…who catches it in the wild?" Ink flood: circular mask grows from the click point, fill `#07090D`, 900ms, `cubic-bezier(.7,0,.2,1)`. Act II content fades in at 600ms. One glitch burst (240ms) on the S5 title.
 
 **S8 Wrap.** Three findings **filled from the real manifest** (templated), one limitation line, one ethics line ("All faces shown are synthetic; no real person's photo was altered."), "Thank you / Questions", credits from `credits.ts`.
+
+### 4.7a Base: `motion/paper-flight` (read this first; it overrides the from-scratch details in §4.7 where they conflict)
+
+Ahmed already built the opening for another paper: a sheet falls and lands, the camera turns and focuses on it, the page's real printed glyphs peel off and the camera flies between them, then it dives into the paper fibers. It runs in two places from **one shared score** (`SHOT`: camera rows, sheet rows, `cameraTurn`, per-glyph ink flight): a Blender scene (`studio/build_scene.py`) and a WebGL rehearsal (`presentation/scene.js` + `story.js`). Reuse it; do not redesign the maths. Read `motion/paper-flight/README_original.md` and the three files in `studio/` before touching anything. `Opening preview.jpg` shows the look; `Paper Flight (DexWM reference).blend` is the Blender reference (open in its own Blender instance).
+
+**Source paper was a different one.** Everything that depends on the page must be regenerated for StyleGAN2 (`assets/paper.pdf`):
+1. In `studio/prepare.py`: change `PDF`, the `random.Random(...)` seed, and the glyph-count assertion (log the new count; it must match the PDF's non-whitespace glyph count).
+2. **Remove the hard-coded page geometry** and compute it from the PDF with PyMuPDF text blocks: the glyph release origin (currently `(177,281)`), the drift/shadow target (`.42157, .37582`), and the `CAMERA` focus rows for title and abstract. Page size is assumed 612×792 pt; assert it. The two-column CVPR layout is the same family, so the camera logic should carry over; **verify every keyframe visually** (title legible at 224, abstract legible at 288).
+3. Regenerate `presentation/assets/*` (page.png, score.js, textures.js, macro/fibers) by running the commands in the original README (Blender path on this PC: `E:/programs/blender-5.1.1-windows-x64/blender-5.1.1-windows-x64/blender.exe`). Existing generated assets from the other paper are intentionally **not** copied in.
+
+**Port into the app.** The app's `Stage` (three.js) hosts a `PaperFlight` layer that reads the same `SHOT` score and reproduces `scene.js` (sheet curl, camera interpolation, instanced glyph flight, shadow). Keep `tools/prepare` + Blender as the **offline renderer** for a `.webm` fallback (replaces Appendix A's from-scratch plan, cut-list #5 becomes "render the webm"). Frame↔time: 24 fps score frames; the app maps frames to seconds, never the reverse.
+
+**Edits to the sequence (required):**
+| Score frames | Original | Here |
+|---|---|---|
+| 1–90 | HTML question + typed answer | **Dropped.** S0 title is the opening. Sheet is already suspended when S1 starts. |
+| 91–224 | fall, land, turn to title | keep (S1 step 1) |
+| 225–306 | follow column, abstract hold | keep (S1 step 2 hold) |
+| 307–374 | glyph peel + flight | keep (S2), then add the ambient tunnel (§4.7) |
+| 375–424 | fiber dive, hold | keep as a short macro, then **pull back** to flat-on blank sheet (new keys, ~1.2 s) |
+| after | end event `paperstory:end` | **noise → face resolve** (§4.7 timeline from t=7.4) |
+
+**Look upgrades (required; "make it look better"). Build these, nothing else, and send a screenshot or clip per item at CP2:**
+1. Velocity-based motion blur on the falling sheet (shader, subtle; off with `?lowfx`).
+2. Paper rim and bend response: thin edge highlight plus a soft specular sheen that moves as the sheet curls.
+3. Contact shadow that sharpens as the lowest edge nears the floor (keep the existing analytic shadow, tune the falloff).
+4. Ambient word tunnel around the camera during the peel, with the key terms (`generator, discriminator, style, latent, FID, …`) larger and in `--fake`/`--real` accent.
+5. Fake depth of field for letters nearer than the focus plane.
+6. Blank sheet gets the grain shader before the face resolves.
+7. Auto-framing from the PDF (point 2 above), so swapping the paper never needs hand-tuned keys again.
+
+Anything else ("it could also…") → flag it to Ahmed first (rule on scope creep). Performance rules of §4.7 still apply (≤25k instances, DPR cap 1.5, test on the presentation laptop at CP2).
 
 ### 4.7 The transition (S2) — the hook
 
@@ -396,12 +433,13 @@ Git: feature branches off `main`; merge at checkpoints, with the user's go.
 - [ ] Letterbox correct at 1280×720, 1920×1080, 2560×1440 and a portrait window (no distortion).
 - [ ] S0 and S1 render per §4.6; every key in §4.3 works (except `N`).
 - [ ] `tools/make_mock_manifest.py` produces manifest + ≥60 images; app validates it with `zod`; deliberately broken manifest shows the error overlay.
-- [ ] `tools/extract_glyphs.py assets/paper.pdf` writes the 4 asset files; logs glyph count (≤6000).
+- [ ] `motion/paper-flight/studio/prepare.py` runs on `assets/paper.pdf` (§4.7a), with geometry computed from the PDF, and logs the glyph count; `check_scene.py` passes on the rebuilt `.blend`. (`tools/extract_glyphs.py` is dropped unless the port needs a smaller JSON.)
 - [ ] Dashboard skeleton renders 3 columns from the mock manifest (static, no animation).
 - [ ] Quality gate (rule 10) green.
 
 ### CP2 — the transition
-- [ ] Click on S1 → no visible jump (frame 0 matches S1 card framing).
+- [ ] S1: the sheet falls, lands, turns to the title; abstract hold reads clearly at 1920×1080; no visible jump from S1 step 3 into S2.
+- [ ] The seven look upgrades in §4.7a each shown (screenshot or clip) and individually switchable in the knob panel.
 - [ ] Page text leaves in reading order; letters come from their true positions; figures dissolve; ends on blank grain paper.
 - [ ] Ambient letters pass beside the camera; sway visible but gentle (roll ≤ 1.2°).
 - [ ] Resolve ends with the polaroid + caption; next click slides it left.
@@ -502,6 +540,8 @@ Do not touch the app code. Stop and send the report.
 
 ## APPENDIX A — Blender backend (optional, cut-list #5; only if the user asks)
 
+**Mostly superseded by §4.7a:** the Blender scene and its build/check scripts already exist in `motion/paper-flight`. Use them to render the `.webm` fallback (original README, "After animation approval"). The from-scratch recipe below is only for anything the existing scene cannot do.
+
 1. Match units to §4.7: page plane 10×14.14 at z=0; camera z=+9 looking −z; FOV 50.
 2. Page plane: `page1_noink.png` on a flat/emission shader so it stays exact.
 3. Letters: Geometry Nodes → *Distribute Points on Faces* (≈6000) + points in a cylinder for ambient → *Instance on Points* from a Collection of letter meshes (Text → Convert to Mesh, extrude .002); *Random Value* picks the instance; position += `(0,0,v(frame)·speed·rand)` with per-point delay.
@@ -524,6 +564,7 @@ ffmpeg -framerate 60 -i f_%04d.png -c:v libvpx-vp9 -b:v 0 -crf 24 -pix_fmt yuv42
 - *Ethics?* Synthetic faces only; deepfake harms; dual use of the same research.
 
 ## APPENDIX C — Papers to have open
+Local copies live in `docs/papers/` (StyleGAN2 and Wang et al. 2020). Part A's PDF is also copied to `assets/paper.pdf`.
 - Karras et al., "Analyzing and Improving the Image Quality of StyleGAN" (StyleGAN2), CVPR 2020 (arXiv 1912.04958).
 - Wang et al., "CNN-generated images are surprisingly easy to spot… for now", CVPR 2020.
 - Goodfellow et al., "Generative Adversarial Nets", NeurIPS 2014.

@@ -10,16 +10,20 @@
   --warn: #c98a00;
   --timer-ok: #2e9e5b; /* not a §4.4 token: the timer's "green" (§4.3) */
 }
+/* Act II = the demo's palette from S4 on (user decision 2026-12-01, replaces the dark §4.4 column):
+   evidence-yellow field, ink, paper; violet marks only the forger. */
 .act2 {
-  --bg: #07090d;
-  --panel: #0d1117;
-  --border: #1b2430;
-  --text: #e6edf3;
-  --muted: #7d8a99;
-  --real: #38e1ff;
-  --fake: #ff3d81;
-  --warn: #ffb020;
-  --timer-ok: #3ddc84;
+  --bg: #f2c12e;
+  --panel: #fffdf4;
+  --border: #141414;
+  --text: #141414;
+  --muted: #68561e;
+  --real: #141414;
+  --fake: #5b34f5;
+  --warn: #8a4b00;
+  --timer-ok: #0b6e3a;
+  --forger-light: #b3a2ff;
+  --display: 'Archivo Variable', Arial, sans-serif;
 }
 
 :root {
@@ -359,20 +363,13 @@ body.debug .s1-card .missing {
    only fakes, the never-seen generator and misses. One family (Archivo): expanded black for
    display, normal width for text. The photo under test breaks out of its ink slab. */
 .ev {
-  --ev-field: #f2c12e;
-  --ev-ink: #141414;
-  --ev-paper: #fffdf4;
-  --ev-forger: #5b34f5;
-  --ev-forger-light: #b3a2ff;
-  --ev-font: 'Archivo Variable', 'Arial', sans-serif;
-  /* tile and gauge states (CP4) read these */
-  --real: var(--ev-ink);
-  --fake: var(--ev-forger);
-  --warn: var(--ev-ink);
-  --text: var(--ev-ink);
-  --muted: rgba(20, 20, 20, 0.62);
-  --border: var(--ev-ink);
-  --panel: var(--ev-paper);
+  /* aliases of the Act II tokens (single source above) */
+  --ev-field: var(--bg);
+  --ev-ink: var(--text);
+  --ev-paper: var(--panel);
+  --ev-forger: var(--fake);
+  --ev-forger-light: var(--forger-light);
+  --ev-font: var(--display);
 }
 .demo {
   position: absolute;

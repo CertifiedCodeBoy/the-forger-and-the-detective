@@ -6,14 +6,14 @@ export const en = {
   thesis:
     "A GAN trains a detective alongside its forger. The real world doesn't — it meets forgers it has never seen.",
   // S1 info lines (ADDENDUM_01 §E1). Title/authors/affiliation from assets/paper.pdf page 1;
-  // venue and arXiv date from ADDENDUM_01 §B. `why` (one line from the PDF) still to fill.
+  // venue and arXiv date from ADDENDUM_01 §B; `why` supplied by the user.
   paperA: {
     title: 'Analyzing and Improving the Image Quality of StyleGAN',
     authors: 'Tero Karras, Samuli Laine, Miika Aittala, Janne Hellsten, Jaakko Lehtinen, Timo Aila',
     affiliation: 'NVIDIA',
     venue: 'CVPR 2020',
     arxiv: 'arXiv, Dec 2019',
-    why: '',
+    why: 'The face generator behind our demo.',
   },
   // S3d card 4 (ADDENDUM_01 §E2). "attribute", per the final abstract: path length regularization
   // makes the generator easier to invert, so a generated image can be attributed to a network.
