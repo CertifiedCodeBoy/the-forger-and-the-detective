@@ -19,3 +19,7 @@ Synthetic faces only; real images appear only as samples from a properly license
 | `public/demo/hero_fake.png` | | | | |
 
 The face reveal and the burning exhibit use a synthetic portrait of a fictional adult produced with OpenAI Image Generation. The local asset is `public/demo/hero_fake.png` at 512 × 512. It is a presentation asset and was not used for training or evaluation. Replace it with the experiment portrait when exporting the real demo.
+
+## Local pretrained evaluation
+
+The first evaluation uses eight CC BY or CC0 FFHQ photos and eight generated faces from each of the StyleGAN2 and ADM diffusion subsets of the FFHQ Image Attribution benchmark. The evaluator records the image source, attribution, stated license and source-file hash for each input in the local `sources.json`. The generated samples remain subject to the upstream dataset and model terms. The two verified CNNDetection checkpoints are cached locally. Each checkpoint scored the same 72 processed images across clean, JPEG and blur conditions. The preview and sample files stay local while the public site uses the mock manifest.

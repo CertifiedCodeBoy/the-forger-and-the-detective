@@ -910,3 +910,5 @@ body.debug .todo-pdf {
 .toy-cue h3 { font: 600 40px/1.1 var(--serif); margin: 0 0 18px; }
 .toy-cue p { line-height: 1.4; }
 .toy-controls { color: var(--muted); font: 500 20px var(--mono); }
+
+.ev-eval-note { max-width: 370px; font: 500 19px/1.4 var(--sans); }

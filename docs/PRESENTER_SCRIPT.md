@@ -89,14 +89,14 @@ Use the quoted paragraphs as words you can say. The instructions in italics are 
 
 ## S7 · Catch the Fake
 
-*In rehearsal, say:* “This is the mock replay. The images and scores are placeholders so we can practice the sequence.” *If the experiment export is loaded, say:* “This is a replay of our evaluation. The displayed scores were computed before the talk.”
+*In rehearsal, say:* “This is the mock replay. The images and scores are placeholders so we can practice the sequence.” *If the experiment export is loaded, say:* “These are scores from two published detectors we ran before the talk. Both were trained on ProGAN. We’re checking how they perform on StyleGAN2 and diffusion portraits.”
 
 | Key | What to say |
 | --- | --- |
-| **1** | “Here’s our baseline detector on clean images. The fake examples come from the generator family it saw during training. The gauge shows its fake score for the current image.” |
-| **2** | “Now the fake examples come from diffusion. Read the two accuracy bars for the seen and unseen sets. Let’s see how far the detector generalizes.” |
+| **1** | “Start with the first detector on clean StyleGAN2 examples. The gauge shows its fake score for the current image.” |
+| **2** | “Now the fake examples come from diffusion. Compare the two accuracy bars. Let’s see how far the detector generalizes.” |
 | **3**, then **3** again | “Now we change the image condition. First JPEG compression, then blur. How much does the score move when the images are processed?” |
-| **4** | “We’re switching to the second detector. It used the same training setup, with blur and JPEG added during training. Watch the change in points and compare the cells separately.” |
+| **4** | “Now we switch detectors. In the measured replay, both checkpoints used blur and JPEG, at 10% and 50% respectively. Watch how the difference depends on the image condition.” |
 | **H** | “You have eight seconds. For each image, vote real or fake by hand.” *Record the room’s majority under each image. When the timer ends, read the ground truth first, then discuss the detector’s verdicts.* |
 
 If you get a surprising result, read what the screen shows. “Accuracy rose,” “accuracy dropped,” and “accuracy held” are all valid outcomes.

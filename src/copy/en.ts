@@ -97,6 +97,7 @@ export const en = {
   s8: {
     title: 'Thank you / Questions',
     limit: 'These measurements cover the generators and image conditions in this experiment.',
+    measuredEthics: 'Generated faces are synthetic. Real photos are dataset samples.',
     ethics: 'All faces shown are synthetic; no real person’s photo was altered.',
     footnote: 'Later work: Ricker et al. 2022 (arXiv 2210.14571); Bernabeu-Pérez et al. 2024 (arXiv 2409.14128).',
   },

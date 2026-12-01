@@ -31,12 +31,19 @@ export const metricSchema = z.object({
   condition: z.string().min(1),
   acc: unit,
   ap: unit,
+  n: z.number().int().positive().optional(),
 });
 
 export const manifestSchema = z
   .object({
     version: z.literal(1),
     mock: z.boolean().optional(),
+    evaluation: z.object({
+      trainingGenerator: z.string().min(1),
+      referenceGenerator: z.string().min(1),
+      rows: z.number().int().positive(),
+      score: z.string().min(1),
+    }).optional(),
     generators: z.array(generatorSchema).min(1),
     detectors: z.array(detectorSchema).min(1),
     conditions: z.array(z.string().min(1)).min(1),
@@ -46,6 +53,8 @@ export const manifestSchema = z
   })
   .superRefine((m, ctx) => {
     const gens = new Set(m.generators.map((g) => g.id));
+    if (m.evaluation && !gens.has(m.evaluation.referenceGenerator))
+      ctx.addIssue({code: 'custom', path: ['evaluation', 'referenceGenerator'], message: 'unknown generator id'});
     const dets = new Set(m.detectors.map((d) => d.id));
     const conds = new Set(m.conditions);
     m.samples.forEach((s, i) => {
@@ -74,6 +83,13 @@ export const manifestSchema = z
 export type Manifest = z.infer<typeof manifestSchema>;
 export type Sample = z.infer<typeof sampleSchema>;
 export type Metric = z.infer<typeof metricSchema>;
+
+export function generatorPair(manifest?: Manifest) {
+  const referenceId = manifest?.evaluation?.referenceGenerator;
+  const primary = manifest?.generators.find(g => referenceId ? g.id === referenceId : g.seen);
+  const comparison = manifest?.generators.find(g => referenceId ? g.id !== referenceId : !g.seen);
+  return [primary, comparison] as const;
+}
 
 export interface ManifestIssue {
   path: string;

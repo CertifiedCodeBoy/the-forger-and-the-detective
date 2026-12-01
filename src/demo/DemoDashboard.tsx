@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { en } from '../copy/en';
 import { flags } from '../fx/fx.config';
-import type { Manifest, ManifestIssue, Sample } from './schema';
+import { generatorPair, type Manifest, type ManifestIssue, type Sample } from './schema';
 import { useManifest } from './store';
 import { classify, Tile } from './tile';
 import { Gauge } from './gauge';
@@ -58,8 +58,8 @@ interface Scan extends Selection { start: number; previous: Selection | null }
 interface VoteRound { images: Sample[]; votes: Record<string, Sample['label']>; start: number; detector: string }
 
 function Dashboard({ m, talkStart, inactive }: { m: Manifest; talkStart: number | null; inactive: boolean }) {
-  const seen = m.generators.find(g => g.seen);
-  const unseen = m.generators.find(g => !g.seen);
+  const [seen, unseen] = generatorPair(m);
+  const evaluation = m.evaluation;
   const clean = m.conditions.find(c => c === 'clean') ?? m.conditions[0]!;
   const jpeg = m.conditions.find(c => c.startsWith('jpeg'));
   const blur = m.conditions.find(c => c.startsWith('blur'));
@@ -158,35 +158,37 @@ function Dashboard({ m, talkStart, inactive }: { m: Manifest; talkStart: number 
   const conditions = degraded && degraded !== clean ? [clean, degraded] : [clean];
   return <div className="demo ev">
     <header className="ev-top">
-      <h1 className="ev-title">{t.header}</h1><span className="ev-mode">{m.mock ? 'Mock replay' : t.replay}</span>
+      <h1 className="ev-title">{t.header}</h1><span className="ev-mode">{m.mock ? 'Mock replay' : evaluation ? 'Measured replay' : t.replay}</span>
       <span className="ev-clock"><ElapsedClock start={talkStart} /></span>
     </header>
     <aside className="ev-controls">
       <Group label={t.source}>
         <Option label={t.real} active={scan.source === null} choose={() => select({source:null})} />
-        {m.generators.map(g => <Option key={g.id} label={g.name} note={g.seen ? t.seen : t.unseen} forger={!g.seen}
+        {m.generators.map(g => <Option key={g.id} label={g.name} note={evaluation ? g.id === seen?.id ? 'reference' : 'comparison' : g.seen ? t.seen : t.unseen} forger={g.id === unseen?.id}
           active={g.id === scan.source} disabled={!pool.some(s => s.generator === g.id)} choose={() => select({source:g.id})} />)}
       </Group>
       <Group label={t.condition}>
         {m.conditions.map(c => <Option key={c} label={condName(c)} active={c === scan.condition} choose={() => select({condition:c})} />)}
       </Group>
-      <Group label={t.detector}>
+      <Group label={evaluation ? 'Pretrained detector' : t.detector}>
         {m.detectors.map(d => <Option key={d.id} label={d.name} active={d.id === scan.detector} choose={() => select({detector:d.id})} />)}
       </Group>
+      {evaluation && <p className="ev-eval-note">Trained on {evaluation.trainingGenerator}.
+        Measured on {evaluation.rows} source images.</p>}
     </aside>
     <section className="ev-exhibit">
       <div className="ev-slab"><p className="ev-idle" aria-live="polite">{narration}</p></div>
       <div className="ev-photo">{spotlight && tile(spotlight, 600)}</div>
     </section>
     <section className="ev-readout">
-      <div><h3 className="ev-label">{t.gauge}</h3><Gauge value={gaugeScore} scanning={gaugeScanning} /></div>
+      <div><h3 className="ev-label">{evaluation ? 'Detector’s fake score' : t.gauge}</h3><Gauge value={gaugeScore} scanning={gaugeScanning} /></div>
       <div><h3 className="ev-label">{t.accuracy}</h3>
         <div className="ev-bars">{[seen, unseen].map((g, row) => conditions.map(c => {
           const value = done ? metric(scan.detector,g?.id,c) : undefined;
           const prev = scan.previous && scan.previous.detector !== scan.detector ? metric(scan.previous.detector,g?.id,c) : undefined;
           const delta = value !== undefined && prev !== undefined ? (value - prev) * 100 : undefined;
           return <div key={row + c} className="ev-bar">
-            <span>{row === 0 ? t.seenRow : t.unseenRow} · {condName(c)}</span>
+            <span>{evaluation ? g?.name ?? '—' : row === 0 ? t.seenRow : t.unseenRow} · {condName(c)}</span>
             <AccuracyValue key={scan.start + ':' + (value ?? 'empty')} value={value} />
             <div className="ev-track"><span key={scan.start} style={{width: pct(value ?? 0)}} /></div>
             {delta !== undefined && <small className={delta < 0 ? 'forger' : ''}>{delta > 0 ? '+' : ''}{delta.toFixed(1)} pts</small>}
