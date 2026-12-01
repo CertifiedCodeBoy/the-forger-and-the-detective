@@ -15,9 +15,56 @@ from fontTools.svgLib.path import parse_path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "presentation" / "assets"
-PDF = ROOT / "docs" / "scale_embodiment_research_paper.pdf"
+# Paper A (StyleGAN2, arXiv:1912.04958) lives at <project>/assets/paper.pdf.
+PDF = ROOT.parents[1] / "assets" / "paper.pdf"
 ASSETS.mkdir(exist_ok=True, parents=True)
-rng = random.Random(251101177)
+rng = random.Random(191204958)
+
+PAGE_W, PAGE_H = 612, 792          # US Letter, PDF points. Page-local X = x/306-1, Y = (396-y)/306.
+VIEW_W, VIEW_H = .8, .45           # visible width/height per unit camera distance (45 mm lens, 36 mm sensor, 16:9)
+
+
+def local(x, y):
+    return x/(PAGE_W/2)-1, (PAGE_H/2-y)/(PAGE_W/2)
+
+
+def layout(page):
+    """Locate the title and the abstract on page one with PyMuPDF text blocks.
+    The ratios below reproduce the original hand-keyed composition, so any
+    two-column paper is framed the same way without new keys."""
+    blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 0]
+    spans = [(s, l) for b in blocks for l in b["lines"] for s in l["spans"] if s["text"].strip()]
+    horizontal = [(s, l) for s, l in spans if abs(l["dir"][1]) < 1e-3 and s["bbox"][1] < PAGE_H*.4]
+    big = max(s["size"] for s, _ in horizontal)
+    title = [s["bbox"] for s, _ in horizontal if s["size"] > big-.5]
+    title = [min(b[0] for b in title), min(b[1] for b in title), max(b[2] for b in title), max(b[3] for b in title)]
+    head = next(b for b in blocks
+                if "".join(s["text"] for l in b["lines"] for s in l["spans"]).strip().lower() == "abstract")
+    mid = PAGE_W/2
+    # Left column: horizontal body blocks below the heading that stay left of the gutter.
+    column = [b["bbox"] for b in blocks if b["bbox"][2] < mid and b["bbox"][1] > head["bbox"][1]
+              and b["bbox"][2]-b["bbox"][0] > PAGE_W*.3]
+    col_x0, col_x1 = min(b[0] for b in column), max(b[2] for b in column)
+    head_y = (head["bbox"][1]+head["bbox"][3])/2
+    col_cx = (col_x0+col_x1)/2
+
+    # Title hold (frames 224/240): fit the title width with 30% margin; title centre
+    # sits 57.6% down the frame, so the sheet's top edge stays in view.
+    title_w = (title[2]-title[0])/(PAGE_W/2)
+    title_d = title_w*1.3/VIEW_W
+    title_h_pt = title_d*VIEW_H*(PAGE_W/2)
+    title_focus = local((title[0]+title[2])/2, (title[1]+title[3])/2-(.576-.5)*title_h_pt)
+    # Abstract hold (frames 288/306): fit the column with distance 1.45 x column width;
+    # the heading sits 13.8% below the top of the frame.
+    col_w = (col_x1-col_x0)/(PAGE_W/2)
+    abs_d = col_w*1.45
+    abs_h_pt = abs_d*VIEW_H*(PAGE_W/2)
+    abs_focus = local(col_cx, head_y+(.5-.138)*abs_h_pt)
+    # Dive / glyph-release target: column centre, 70 pt under the heading (inside the abstract body).
+    target_pt = (col_cx, head_y+70.4)
+    return dict(title_bbox=title, title_focus=title_focus, title_dist=title_d,
+                column=(col_x0, col_x1), heading_y=head_y, abs_focus=abs_focus, abs_dist=abs_d,
+                target_pt=target_pt, target=local(*target_pt))
 
 
 class Contours(BasePen):
@@ -46,11 +93,12 @@ class Contours(BasePen):
         pass
 
 
-def page_assets():
+def page_assets(geo):
     ET.register_namespace("", "http://www.w3.org/2000/svg")
     ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     doc = pymupdf.open(PDF)
     page = doc[0]
+    tx, ty = geo["target_pt"]
     root = ET.fromstring(page.get_svg_image(text_as_path=True))
     paths = {el.get("id"): el.get("d") for el in root.iter() if el.get("d")}
     outlines, ink = {}, []
@@ -61,7 +109,7 @@ def page_assets():
             if not ch.strip() or not el.tag.endswith("}use"):
                 continue
             a, b, _, _, x, y = map(float, el.get("transform")[7:-1].split(","))
-            radius = math.hypot((x-177)/43, (y-281)/29)
+            radius = math.hypot((x-tx)/43, (y-ty)/29)
             font_key = el.get("{http://www.w3.org/1999/xlink}href")[1:]
             color = el.get("fill", "#000000")
             key = font_key + color
@@ -79,9 +127,15 @@ def page_assets():
                             drift=rng.uniform(-.10,.10), rise=rng.uniform(.65,1.3)))
     expected = sum(bool(e.get("data-text","").strip()) for e in root.iter())
     assert len(ink) == expected and expected > 0
+    # Must also match the PDF's own non-whitespace glyph count.
+    in_pdf = sum(1 for b in page.get_text("rawdict")["blocks"] if b["type"] == 0
+                 for l in b["lines"] for s in l["spans"] for c in s["chars"] if c["c"].strip())
+    print(f"Glyphs: {len(ink)} in SVG, {in_pdf} non-whitespace in PDF text layer")
+    assert len(ink) == in_pdf, (len(ink), in_pdf)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(4,4), alpha=False)
     pix.save(ASSETS / "page.png")
-    # This first page contains only type. Keep a single clean substrate.
+    # Page one must contain only type: the clean substrate below would drop any figure.
+    assert not page.get_image_info() and not page.get_drawings(), "page 1 has figures; lifted.png must keep them"
     Image.new("RGB",(16,16),"white").save(ASSETS/"lifted.png")
     return outlines, ink
 
@@ -130,15 +184,19 @@ def fiber_tile():
 
 # Camera rows: frame, focus X/Y/Z, distance, tilt (degrees). Paper width = 2.
 # Exponential distance interpolation keeps the macro dive moving smoothly.
-CAMERA = [
-    [1,-.20,.21,.38,8.5,20],[53,-.20,.21,.38,8.5,20],[94,-.20,.21,.38,8.5,20],
-    [112,.06,.11,.27,5.55,31],[144,0,.08,.16,5.35,36],
-    [169,0,.08,.045,4.65,26],[186,0,.24,.016,3.95,16],
-    [224,0,1.12,.012,2.62,1.5],[240,0,1.12,.012,2.62,1.5],
-    [288,-.419,.417,.012,1.16,.5],[306,-.419,.417,.012,1.16,.5],
-    [330,-.429,.359,.012,.68,4],[350,-.422,.373,.012,.26,8],
-    [374,-.42157,.37582,.012,.058,14],[396,-.42157,.37582,.012,.012,21],
-    [408,-.42157,.37582,.012,.0085,23],[424,-.42157,.37582,.012,.0085,23]]
+# Rows 1-186 (fall and settle) do not depend on the page; 224+ are computed by layout().
+def camera_rows(geo):
+    (title_x, title_y), (abs_x, abs_y), (tx, ty) = geo["title_focus"], geo["abs_focus"], geo["target"]
+    td, ad = geo["title_dist"], geo["abs_dist"]
+    return [
+        [1,-.20,.21,.38,8.5,20],[53,-.20,.21,.38,8.5,20],[94,-.20,.21,.38,8.5,20],
+        [112,.06,.11,.27,5.55,31],[144,0,.08,.16,5.35,36],
+        [169,0,.08,.045,4.65,26],[186,0,.24,.016,3.95,16],
+        [224,title_x,title_y,.012,td,1.5],[240,title_x,title_y,.012,td,1.5],
+        [288,abs_x,abs_y,.012,ad,.5],[306,abs_x,abs_y,.012,ad,.5],
+        [330,tx-.0074,ty-.0168,.012,.68,4],[350,tx-.0004,ty-.0028,.012,.26,8],
+        [374,tx,ty,.012,.058,14],[396,tx,ty,.012,.012,21],
+        [408,tx,ty,.012,.0085,23],[424,tx,ty,.012,.0085,23]]
 # Sheet rows: frame, position XYZ, Euler XYZ (degrees), two bend amplitudes.
 def landscape_fall():
     rows = [[f,1.16,.08,.88,10,-14,80,.20,-.12] for f in (1,55,90)]
@@ -169,7 +227,13 @@ def landscape_fall():
     return rows+[[424,0,0,.012,0,0,90,0,0]]
 
 if __name__ == "__main__":
-    outlines, ink = page_assets()
+    page = pymupdf.open(PDF)[0]
+    assert (round(page.rect.width), round(page.rect.height)) == (PAGE_W, PAGE_H), page.rect
+    geo = layout(page)
+    print(f"Layout: title {[round(v,1) for v in geo['title_bbox']]}, abstract column {[round(v,1) for v in geo['column']]}, "
+          f"heading y {geo['heading_y']:.1f}, target {tuple(round(v,1) for v in geo['target_pt'])}")
+    CAMERA = camera_rows(geo)
+    outlines, ink = page_assets(geo)
     fiber_tile()
     # Inline-origin image sources keep the review site usable by double-click
     # even in browsers which isolate each file:// texture as a separate origin.
@@ -181,7 +245,11 @@ if __name__ == "__main__":
         im.save(stream,"WEBP",lossless=True,method=3)
         textures[name] = "data:image/webp;base64,"+base64.b64encode(stream.getvalue()).decode("ascii")
     (ASSETS/"textures.js").write_text("window.LOCAL_ART = "+json.dumps(textures)+";",encoding="ascii")
+    t = geo["title_bbox"]
+    c0, c1 = geo["column"]
     data = dict(camera=CAMERA,sheet=landscape_fall(),cameraTurn=[[1,0],[180,0],[224,90],[424,90]],ink=ink,outlines=outlines,width=612,height=792,
-                end=424, fps=24)
+                end=424, fps=24, target=list(geo["target"]),
+                # PDF-point landmarks that must be in frame at the title and abstract holds (check_scene.py).
+                landmarks={"224":[[t[0],t[1]],[t[2],t[3]]], "288":[[c0,geo["heading_y"]],[c1,geo["heading_y"]]]})
     (ASSETS/"score.js").write_text("window.SHOT = "+json.dumps(data,separators=(",",":"))+";\n",encoding="utf-8")
     print(f"Prepared page one and {len(ink)} individually registered letters.")

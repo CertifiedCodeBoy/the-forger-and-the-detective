@@ -27,7 +27,7 @@ for frame in (128,155,168,175,180):
 assert abs(lowest-.0111)<.00001
 pose=page.matrix_world.copy()
 assert abs(cam.rotation_euler.z)<.0001 and abs(page.rotation_euler.z-math.pi/2)<.0001
-for frame,landmarks in [(224,[(59.8,72.8),(552.2,88.7)]),(288,[(54,210.6),(298.8,210.6)])]:
+for frame,landmarks in [(int(f),pts) for f,pts in score["landmarks"].items()]:
     sc.frame_set(frame)
     assert pose==page.matrix_world
     assert abs(cam.rotation_euler.z-math.pi/2)<.0001

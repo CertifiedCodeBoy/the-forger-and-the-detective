@@ -187,7 +187,7 @@ edge.material_offset = edge.material_offset_rim = 1
 released = grid("Page 1 | fiber surround",2,page_height,3,3,lift_mat,sheet_group)
 # The insert and the surrounding sheet meet edge-to-edge. Their faces
 # have disjoint interiors at every camera distance.
-center_x,center_y = -.42157,.37582
+center_x,center_y = data["target"]  # dive point, computed from the PDF by prepare.py
 xs = (-1,center_x-.0075,center_x+.0075,1)
 ys = (-page_height/2,center_y-.0075,center_y+.0075,page_height/2)
 for i,v in enumerate(released.data.vertices):
@@ -238,7 +238,7 @@ letters=data["ink"]
 def values(field):
     return np.array([g[field] for g in letters],dtype=np.float32)
 origins=np.column_stack((values("x")/306-1,(396-values("y"))/306,np.full(len(letters),.01248))).astype("f")
-delta=np.column_stack(((origins[:,0]+.42157)*.36+values("drift"),(origins[:,1]-.37582)*.34,values("rise")))
+delta=np.column_stack(((origins[:,0]-center_x)*.36+values("drift"),(origins[:,1]-center_y)*.34,values("rise")))
 starts,ends=values("start"),values("end")
 mesh=bpy.data.meshes.new("One origin per printed glyph")
 mesh.from_pydata(origins.tolist(),[],[])
@@ -390,6 +390,6 @@ for screen in bpy.data.screens:
             space.shading.show_specular_highlight=False
             space.shading.show_cavity=False
 sc["Review"] = "Play in camera view. Markers index each shot. Scrub frames 224, 288, 350 and 408."
-sc["Source"] = "He et al. | arXiv:2511.01177v3 | supplied PDF, page 1"
+sc["Source"] = "StyleGAN2 | arXiv:1912.04958 | assets/paper.pdf, page 1"
 bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
 print(f"SAVED {target} | {len(data['ink'])} registered outlines | 424 frames")
