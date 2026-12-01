@@ -1,10 +1,11 @@
-// P(fake) gauge (HANDOFF §5.3). CP1: idle state only (grey, needle at 0.5).
+// P(fake) gauge (HANDOFF §5.3). CP1: idle state only (needle at 0.5, no value).
+// Track = the robotics push-meter: cobalt (real) → grey → red (fake).
 
-const W = 480;
-const H = 290;
+const W = 440;
+const H = 284;
 const CX = W / 2;
-const CY = 246;
-const R = 200;
+const CY = 220;
+const R = 180;
 
 function point(v: number, r: number): [number, number] {
   const a = Math.PI * (1 - v); // 0 → left, 1 → right
@@ -16,34 +17,35 @@ export function Gauge({ value = 0.5 }: { value?: number }) {
   const [x1, y1] = point(1, R);
   const angle = (value - 0.5) * 180;
   return (
-    <svg className="gauge" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-label="P(fake) gauge">
+    <svg className="ds-gauge" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-label="P(fake) gauge">
+      <defs>
+        <linearGradient id="gauge-track" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="var(--ds-cobalt)" />
+          <stop offset="0.5" stopColor="#dde0e6" />
+          <stop offset="1" stopColor="var(--ds-red)" />
+        </linearGradient>
+      </defs>
       <path
         d={`M ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1}`}
         fill="none"
-        stroke="var(--border)"
-        strokeWidth={14}
+        stroke="url(#gauge-track)"
+        strokeWidth={22}
         strokeLinecap="round"
       />
-      {[0, 0.35, 0.5, 0.65, 1].map((v) => {
-        const [ax, ay] = point(v, R - 22);
-        const [bx, by] = point(v, R - 36);
-        return <line key={v} x1={ax} y1={ay} x2={bx} y2={by} stroke="var(--muted)" strokeWidth={2} />;
-      })}
-      {(
-        [
-          [0, x0, y0 + 32],
-          [0.5, CX, CY - R - 18],
-          [1, x1, y1 + 32],
-        ] as const
-      ).map(([v, tx, ty]) => (
-        <text key={v} x={tx} y={ty} textAnchor="middle" className="gauge-tick">
-          {String(v)}
-        </text>
-      ))}
+      <text x={x0} y={y0 + 4} dy={22} textAnchor="middle" className="ds-gauge-end">
+        REAL
+      </text>
+      <text x={x1} y={y1 + 4} dy={22} textAnchor="middle" className="ds-gauge-end">
+        FAKE
+      </text>
       <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: `${CX}px ${CY}px` }}>
-        <line x1={CX} y1={CY} x2={CX} y2={CY - R + 30} stroke="var(--muted)" strokeWidth={4} strokeLinecap="round" />
+        <line x1={CX} y1={CY} x2={CX} y2={CY - R + 6} stroke="#fff" strokeWidth={12} strokeLinecap="round" />
+        <line x1={CX} y1={CY} x2={CX} y2={CY - R + 6} stroke="var(--ds-ink)" strokeWidth={6} strokeLinecap="round" />
       </g>
-      <circle cx={CX} cy={CY} r={10} fill="var(--muted)" />
+      <circle cx={CX} cy={CY} r={14} fill="var(--ds-ink)" stroke="#fff" strokeWidth={4} />
+      <text x={CX} y={CY + 62} textAnchor="middle" className="ds-gauge-value">
+        —
+      </text>
     </svg>
   );
 }

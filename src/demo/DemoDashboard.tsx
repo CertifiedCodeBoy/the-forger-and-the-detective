@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { en } from '../copy/en';
 import type { Manifest, ManifestIssue, Metric } from './schema';
 import { useManifest } from './store';
@@ -6,6 +7,8 @@ import { Gauge } from './gauge';
 import { ElapsedClock } from '../ui/Timer';
 
 // "Catch the Fake" (HANDOFF §5). CP1: static 3-column skeleton from the manifest. No animation, no keys.
+// Look: the robotics-talk "three colours" system — cobalt field, white cards, ink, red as the sparing accent.
+// Real = cobalt (the detective), fake = red (the forger).
 
 const t = en.demo;
 
@@ -14,12 +17,22 @@ function fmtPct(v: number | undefined): string {
 }
 
 function Chip({ label, active }: { label: string; active?: boolean }) {
-  return <span className={`chip${active ? ' active' : ''}`}>{label}</span>;
+  return <span className={`ds-chip${active ? ' active' : ''}`}>{label}</span>;
+}
+
+function Card({ tag, children, className = '' }: { tag: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`ds-card ${className}`}>
+      <h3 className="ds-tag">{tag}</h3>
+      {children}
+    </div>
+  );
 }
 
 interface Cell {
   key: string;
-  label: string;
+  gen: 'seen' | 'unseen';
+  cond: string;
   metric: Metric | undefined;
 }
 
@@ -31,10 +44,10 @@ function accuracyCells(m: Manifest, detector: string): Cell[] {
   const find = (gen: string | undefined, cond: string | undefined) =>
     m.metrics.find((r) => r.detector === detector && r.generator === gen && r.condition === cond);
   return [
-    { key: 'sc', label: 'seen · clean', metric: find(seen?.id, clean) },
-    { key: 'sj', label: 'seen · jpeg', metric: find(seen?.id, jpeg) },
-    { key: 'uc', label: 'unseen · clean', metric: find(unseen?.id, clean) },
-    { key: 'uj', label: 'unseen · jpeg', metric: find(unseen?.id, jpeg) },
+    { key: 'sc', gen: 'seen', cond: 'clean', metric: find(seen?.id, clean) },
+    { key: 'sj', gen: 'seen', cond: 'jpeg', metric: find(seen?.id, jpeg) },
+    { key: 'uc', gen: 'unseen', cond: 'clean', metric: find(unseen?.id, clean) },
+    { key: 'uj', gen: 'unseen', cond: 'jpeg', metric: find(unseen?.id, jpeg) },
   ];
 }
 
@@ -48,89 +61,85 @@ function Dashboard({ m, talkStart }: { m: Manifest; talkStart: number | null }) 
   const cells = detector ? accuracyCells(m, detector.id) : [];
 
   return (
-    <div className="demo">
-      <header className="demo-header">
-        <span className="demo-title">{t.header}</span>
-        <span className="demo-sep">·</span>
-        <span className="chip active mono">{t.replay}</span>
-        <span className="demo-sep">·</span>
-        <span className="mono demo-clock">
-          ⏱ <ElapsedClock start={talkStart} />
+    <div className="demo ds">
+      <header className="ds-header">
+        <span className="ds-title">{t.header}</span>
+        <span className="ds-chip ink">{t.replay}</span>
+        <span className="ds-clock">
+          <ElapsedClock start={talkStart} />
         </span>
       </header>
 
       <section className="demo-col demo-left">
-        <div className="panel">
-          <h3 className="micro">{t.source}</h3>
-          <ul className="radio-list">
+        <Card tag={t.source}>
+          <ul className="ds-sources">
             <li>
-              <span className="radio" />
-              {t.real}
+              <span className="ds-radio" />
+              <span className="ds-src-name">{t.real}</span>
             </li>
             {m.generators.map((g) => (
               <li key={g.id} className={g.id === seenGen?.id ? 'active' : ''}>
-                <span className="radio" />
-                {g.name}
-                <span className={`tag ${g.seen ? 'seen' : 'unseen'}`}>{g.seen ? t.seen : t.unseen}</span>
+                <span className="ds-radio" />
+                <span className="ds-src-name">{g.name}</span>
+                <span className={`ds-pill ${g.seen ? 'cobalt' : 'red'}`}>{g.seen ? t.seen : t.unseen}</span>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="panel">
-          <h3 className="micro">{t.condition}</h3>
-          <div className="chips">
+        </Card>
+        <Card tag={t.condition}>
+          <div className="ds-chips">
             {m.conditions.map((c) => (
               <Chip key={c} label={c} active={c === 'clean'} />
             ))}
           </div>
-        </div>
+        </Card>
       </section>
 
       <section className="demo-col demo-center">
-        <div className="spotlight">{spotlight ? <Tile sample={spotlight} size={640} /> : null}</div>
-        <div className="filmstrip">
+        <div className="ds-spotlight">{spotlight ? <Tile sample={spotlight} size={556} /> : null}</div>
+        <div className="ds-filmstrip">
           {strip.map((s) => (
-            <Tile key={s.id} sample={s} size={148} />
+            <Tile key={s.id} sample={s} size={142} />
           ))}
         </div>
       </section>
 
       <section className="demo-col demo-right">
-        <div className="panel">
-          <h3 className="micro">{t.detector}</h3>
-          <div className="chips">
-            {m.detectors.map((d, i) => (
-              <Chip key={d.id} label={`${d.id} ${d.name}`} active={i === 0} />
-            ))}
-          </div>
-        </div>
-        <div className="panel gauge-panel">
-          <h3 className="micro">{t.gauge}</h3>
-          <Gauge />
-        </div>
-        <div className="panel">
-          <h3 className="micro">{t.accuracy}</h3>
-          {cells.map((c) => (
-            <div className="bar" key={c.key}>
-              <span className="bar-label">{c.label}</span>
-              <span className="bar-track">
-                <span className="bar-fill" style={{ transform: `scaleX(${c.metric?.acc ?? 0})` }} />
-              </span>
-              <span className="bar-value mono">{fmtPct(c.metric?.acc)}</span>
-            </div>
+        <div className="ds-chips ds-tabs">
+          {m.detectors.map((d, i) => (
+            <Chip key={d.id} label={`${d.id} · ${d.name}`} active={i === 0} />
           ))}
         </div>
-        <div className="panel">
-          <h3 className="micro">{t.humans}</h3>
-          <div className="score mono">
-            <span>
-              {t.humansLabel} <b>—</b>
-            </span>
-            <span>
-              {t.machineLabel} <b>—</b>
-            </span>
+        <Card tag={t.gauge} className="ds-gauge-card">
+          <Gauge />
+        </Card>
+        <Card tag={t.accuracy}>
+          {cells.map((c) => (
+            <div className="ds-bar" key={c.key}>
+              <span className="ds-bar-label">
+                <span className={`ds-dot ${c.gen === 'seen' ? 'cobalt' : 'red'}`} />
+                {c.gen} · {c.cond}
+              </span>
+              <span className="ds-track">
+                <span className="ds-fill" style={{ transform: `scaleX(${c.metric?.acc ?? 0})` }} />
+              </span>
+              <span className="ds-num">{fmtPct(c.metric?.acc)}</span>
+            </div>
+          ))}
+        </Card>
+        <Card tag={t.humans}>
+          <div className="ds-scores">
+            <div>
+              <b>{t.humansLabel}</b>
+              <span className="ds-big">—</span>
+            </div>
+            <span className="ds-vs">VS</span>
+            <div>
+              <b>{t.machineLabel}</b>
+              <span className="ds-big">—</span>
+            </div>
           </div>
-        </div>
+        </Card>
       </section>
     </div>
   );
@@ -138,7 +147,7 @@ function Dashboard({ m, talkStart }: { m: Manifest; talkStart: number | null }) 
 
 export function DemoDashboard({ talkStart }: { talkStart: number | null }) {
   const st = useManifest();
-  if (st.status !== 'ok') return <div className="demo demo-empty mono">{st.status === 'loading' ? '…' : '—'}</div>;
+  if (st.status !== 'ok') return <div className="demo ds demo-empty">{st.status === 'loading' ? '…' : '—'}</div>;
   return <Dashboard m={st.manifest} talkStart={talkStart} />;
 }
 
