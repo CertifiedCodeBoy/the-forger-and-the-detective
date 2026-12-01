@@ -17,3 +17,7 @@ known:  The shipped source PDF page contains no figures to dissolve. Glyphs inhe
         Presentation-machine FPS and falling-paper feel remain open. Headless Chrome renders the key states without JavaScript errors. This does not measure projector performance.
 asks:   DEFAULT 2400 tunnel words. DEFAULT 18 px caption to match the talk's text floor. DEFAULT paper fills 90% of the frame height.
 next:   CP3 continues with GAN beats and the Act II handoff.
+
+## Opening revisions after review
+
+The title now stays fixed over falling letters. S1 starts with the paper outside the frame and begins the fall on entry. The sheet tilts and twists in a fixed wide shot, settles against the plane, then the camera approaches the title. One more advance goes to the abstract. The S2 passage into the paper uses 57% of the former playback speed. The two short speaking cues appear beside the portrait when it resolves.

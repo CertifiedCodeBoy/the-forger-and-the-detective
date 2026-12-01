@@ -19,3 +19,5 @@ public/paper/*.json
 !public/paper/stylegan-architecture.png
 !public/paper/detector-title.png
 !public/paper/detector-generalization.png
+!public/paper/detector-robustness.png
+!public/paper/detector-frequency.png

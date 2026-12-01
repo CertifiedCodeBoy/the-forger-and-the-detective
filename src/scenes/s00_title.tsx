@@ -6,7 +6,7 @@ import { motion, type SceneDef } from '../engine/sceneManager';
 
 // S0 Title (HANDOFF §4.6). Idle: faint drifting letters. One click → title exits up → S1.
 
-const DRIFT_COUNT = 34; // + 5 title words animating = 39 ≤ 40 animated nodes (§4.5)
+const DRIFT_COUNT = 38;
 
 function rng(seed: number): () => number {
   let s = seed >>> 0;
@@ -26,13 +26,12 @@ const driftLetters = (() => {
     key: i,
     c: pool[Math.floor(r() * pool.length)] ?? 'G',
     x: r() * 1820 + 20,
-    y: r() * 980 + 20,
     size: 24 + r() * 120,
-    dx: (r() - 0.5) * 160,
-    dy: (r() - 0.5) * 120,
+    dx: (r() - 0.5) * 100,
     rot: (r() - 0.5) * 24,
-    dur: 16 + r() * 18,
-    delay: -r() * 20,
+    dur: 10 + r() * 13,
+    phase: r(),
+    stillY: r() * 980,
   }));
 })();
 
@@ -41,7 +40,6 @@ function creditLine(): string {
 }
 
 function View() {
-  const words = en.title.split(' ');
   const line = creditLine();
   return (
     <div className="s0">
@@ -52,11 +50,10 @@ function View() {
             style={
               {
                 left: l.x,
-                top: l.y,
+                '--still-y': l.stillY + 'px',
                 fontSize: l.size,
-                animationDelay: `${l.delay}s`,
+                animationDelay: `${-l.phase * l.dur}s`,
                 '--dx': `${l.dx}px`,
-                '--dy': `${l.dy}px`,
                 '--rot': `${l.rot}deg`,
                 '--dur': `${l.dur}s`,
               } as CSSProperties
@@ -67,16 +64,7 @@ function View() {
         ))}
       </div>
       <div className="s0-center" data-center>
-        <h1 className="s0-title">
-          {words.map((w, i) => (
-            <span key={i}>
-              <span className="w" data-w>
-                {w}
-              </span>
-              {i < words.length - 1 ? ' ' : null}
-            </span>
-          ))}
-        </h1>
+        <h1 className="s0-title">{en.title}</h1>
         {line ? (
           <p className="s0-credits" data-credits>
             {line}
@@ -94,25 +82,7 @@ export const s00: SceneDef = {
   steps: 0,
   notes: '',
   View,
-  enter(ctx) {
-    const words = ctx.layer.querySelectorAll('[data-w]');
-    ctx.track(
-      gsap.fromTo(
-        words,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: motion.enter, ease: motion.ease, stagger: motion.wordStagger },
-      ),
-    );
-    const cr = ctx.layer.querySelector('[data-credits]');
-    if (cr)
-      ctx.track(
-        gsap.fromTo(
-          cr,
-          { opacity: 0 },
-          { opacity: 1, duration: motion.enter, ease: motion.ease, delay: words.length * motion.wordStagger },
-        ),
-      );
-  },
+  enter() {},
   exit(ctx) {
     const center = ctx.layer.querySelector('[data-center]');
     return new Promise<void>((resolve) => {

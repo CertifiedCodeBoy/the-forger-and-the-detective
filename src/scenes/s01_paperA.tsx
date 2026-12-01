@@ -6,14 +6,14 @@ import { flags } from '../fx/fx.config';
 import { calmCrossfade, currentFlight, flightError, flightLoading, loadFlight, PaperFlight } from '../fx/paperFlight';
 
 // S1 Paper A (HANDOFF §4.7a, ADDENDUM_01 §C6): the paper-flight score, frames 91–306.
-// Enter: the sheet hangs in the air (frame 91). Step 1: fall, land, turn to the title (91→224).
-// Step 2: follow the column to the abstract hold (224→306) and bring in the info lines.
+// On entry the sheet falls from above the frame and the camera approaches the title after landing.
+// The next beat follows the left column to the abstract and brings in the info lines.
 // The next click starts S2 on frame 306, so nothing jumps.
 
-export const S1_FRAMES = [91, 224, 306] as const;
+const OFFSCREEN_FRAME = 103; // The sheet stays out of view here, just before it crosses the top edge.
 
 /** Score frame driven by GSAP; applied to the flight whenever it is loaded. */
-const play = { f: S1_FRAMES[0] as number };
+const play = { f: OFFSCREEN_FRAME };
 const apply = (): void => currentFlight()?.setFrame(play.f);
 
 function View() {
@@ -55,7 +55,7 @@ function View() {
 
 const info = (layer: HTMLElement) => layer.querySelectorAll('[data-info]');
 
-function showFlight(ctx: Ctx, fade: boolean): void {
+function showFlight(ctx: Ctx): void {
   const canvas = ctx.stage.renderer.domElement;
   const on = (f: PaperFlight) => {
     if (!ctx.layer.isConnected) return;
@@ -65,8 +65,7 @@ function showFlight(ctx: Ctx, fade: boolean): void {
   const f = currentFlight();
   if (f) on(f);
   else void loadFlight(ctx.stage).then(on, () => undefined);
-  if (fade) ctx.track(gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: motion.enter, ease: motion.ease }));
-  else gsap.set(canvas, { opacity: 1 });
+  gsap.set(canvas, { opacity: 1 });
 }
 
 function goTo(ctx: Ctx, frame: number, animate: boolean): void {
@@ -99,13 +98,13 @@ export const s01: SceneDef = {
   id: 'S1',
   title: 'Paper A',
   act: 1,
-  steps: 2,
+  steps: 1,
   notes: '',
   View,
   enter(ctx) {
-    play.f = S1_FRAMES[0];
+    play.f = OFFSCREEN_FRAME;
     gsap.set(info(ctx.layer), { opacity: 0 });
-    showFlight(ctx, ctx.entry === 'forward');
+    showFlight(ctx);
     // Debug: ?scene=S1&f=200 holds an exact score frame (report stills).
     if (!jumped && flags.jump.scene === 'S1' && flags.jump.f !== null) {
       jumped = true;
@@ -115,7 +114,9 @@ export const s01: SceneDef = {
         play.f = f;
         apply();
       }, 0);
+      return;
     }
+    goTo(ctx, 224, ctx.entry === 'forward');
   },
   exit(ctx) {
     // The sheet stays exactly where it is; only the info lines leave.
@@ -124,9 +125,9 @@ export const s01: SceneDef = {
     });
   },
   onStep(n, dir, ctx) {
-    const frame = S1_FRAMES[Math.max(0, Math.min(2, n))] ?? S1_FRAMES[0];
-    goTo(ctx, frame, dir === 1);
-    if (dir === 1 && n === 2) {
+    if (dir === 1) ctx.finishAll();
+    goTo(ctx, n > 0 ? 306 : 224, dir === 1);
+    if (dir === 1 && n === 1) {
       // Lines arrive while the camera settles on the abstract.
       const lines = info(ctx.layer);
       ctx.track(
@@ -137,7 +138,7 @@ export const s01: SceneDef = {
         ),
       );
     } else {
-      showStep(ctx, info(ctx.layer), n >= 2, dir);
+      showStep(ctx, info(ctx.layer), n >= 1, dir);
     }
   },
   skipToEnd(ctx) {

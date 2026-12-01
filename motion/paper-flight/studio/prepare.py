@@ -191,9 +191,7 @@ def camera_rows(geo):
     (title_x, title_y), (abs_x, abs_y), (tx, ty) = geo["title_focus"], geo["abs_focus"], geo["target"]
     td, ad = geo["title_dist"], geo["abs_dist"]
     return [
-        [1,-.20,.21,.38,8.5,20],[53,-.20,.21,.38,8.5,20],[94,-.20,.21,.38,8.5,20],
-        [112,.06,.11,.27,5.55,31],[144,0,.08,.16,5.35,36],
-        [169,0,.08,.045,4.65,26],[186,0,.24,.016,3.95,16],
+        [1,0,0,.012,7.4,48],[180,0,0,.012,7.4,48],
         [224,title_x,title_y,.012,td,1.5],[240,title_x,title_y,.012,td,1.5],
         [288,abs_x,abs_y,.012,ad,.5],[306,abs_x,abs_y,.012,ad,.5],
         [330,tx-.0074,ty-.0168,.012,.68,4],[350,tx-.0004,ty-.0028,.012,.26,8],
@@ -201,8 +199,9 @@ def camera_rows(geo):
         [408,tx,ty,.012,.0085,23],[424,tx,ty,.012,.0085,23]]
 # Sheet rows: frame, position XYZ, Euler XYZ (degrees), two bend amplitudes.
 def landscape_fall():
-    rows = [[f,1.16,.08,.88,10,-14,80,.20,-.12] for f in (1,55,90)]
-    rows.append([99,.97,.47,2.74,18,-8,77,.23,.04])
+    # Keep the sheet above the composition until the first falling beat.
+    rows = [[f,.95,.4,5.7,18,-8,77,.23,.04] for f in (1, 90)]
+    rows.append([99,.80,.43,4.75,16,-8,77,.23,.04])
     grid_x,grid_y = np.meshgrid(np.linspace(-1,1,39),np.linspace(-1,1,49))
     h = 792/612
     base = .85*grid_x**2+.42*np.sin(2.6*grid_y+.75*grid_x)
@@ -213,11 +212,14 @@ def landscape_fall():
         decay = (1-t)**1.42
         x = .71*decay*math.cos(phase-.12)
         y = .31*(1-t)**2+.20*decay*math.sin(phase+.53)
-        rx = decay*(14*math.cos(phase+.48)+3*math.sin(phase*2))
-        ry = decay*(23*math.sin(phase-.34))
-        rz = 90+decay*(-11*math.cos(phase)+5*math.sin(phase*1.5))
-        a = .22*decay*math.cos(phase-.72)
-        b = .16*decay*math.sin(phase-.96)
+        # Wind catches the corners once the leading edge enters the picture.
+        # Fade the gust in so the entry joins the first keyed pose smoothly.
+        gust = math.sin(math.pi * min(1, t / .94)) ** 1.25
+        rx = decay*(14*math.cos(phase+.48)+3*math.sin(phase*2)) + 22*gust*math.sin(phase+.42)
+        ry = decay*(23*math.sin(phase-.34)) + 26*gust*math.sin(phase-.34)
+        rz = 90+decay*(-11*math.cos(phase)+5*math.sin(phase*1.5)) + 12*gust*math.sin(phase+.2)
+        a = .22*decay*math.cos(phase-.72) + .12*gust*math.cos(phase-.72)
+        b = .16*decay*math.sin(phase-.96) + .16*gust*math.sin(phase-.96)
         # Height of the lowest bent edge sets clearance. The edge lands first
         # and follows the ground as the residual bend relaxes into the sheet.
         angle_x,angle_y = map(math.radians,(rx,ry))

@@ -11,3 +11,7 @@ known:  The real manifest and experiment hero image are pending the experiment e
         S8 carries Q&A because the scope fence permits no new scenes. Paper A FID also remains unset.
 asks:   DEFAULT use the mock manifest for rehearsals until the experiment export arrives.
 next:   CP5 on the presentation laptop and projector. Verify frame rates, run the Wi-Fi-off rehearsal, and record and test the final fallback.
+
+## Visual revisions after review
+
+Paper B uses a perspective entrance for its setup diagram and figures. Figure 5 illustrates blur and JPEG robustness, Table 2 remains the generalization evidence, and Figure 7 illustrates frequency patterns. The scene-by-scene speaking script is in docs/PRESENTER_SCRIPT.md, including click cues and mock-versus-measured demo wording.

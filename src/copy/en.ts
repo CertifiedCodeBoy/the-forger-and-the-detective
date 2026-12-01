@@ -18,6 +18,10 @@ export const en = {
   // S2 polaroid caption (HANDOFF §4.7).
   s2: {
     caption: 'G(z) — generated, not photographed.',
+    cues: [
+      { title: 'The forger', line: 'Start with random numbers. The generator turns them into a face.' },
+      { title: 'The detective', line: 'The discriminator learns to tell real examples from generated ones.' },
+    ],
   },
   // S3d card 4 (ADDENDUM_01 §E2). "attribute", per the final abstract: path length regularization
   // makes the generator easier to invert, so a generated image can be attributed to a network.
@@ -41,6 +45,9 @@ export const en = {
   },
   // S6 last line, Part B (ADDENDUM_01 §E5). Static text, then straight into the demo.
   s6: {
+    flow: ['Real images + ProGAN images', 'ResNet-50', 'Real / generated score'],
+    augmentationFigure: 'Figure 5 · Robustness to blur and JPEG',
+    frequencyFigure: 'Figure 7 · Average frequency patterns across datasets',
     beats: [
       { title: 'Can a detector trained on one generator catch others?', line: 'Train on ProGAN. Evaluate on other CNN generators.' },
       { title: 'Training the detective', line: 'Fine-tune an ImageNet-pretrained ResNet-50 on real and ProGAN-generated images.' },

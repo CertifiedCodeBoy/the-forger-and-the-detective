@@ -63,8 +63,9 @@ const LEGACY_HOLDS: number[][] = [
 export const S2 = {
   peelFrom: 306, // S1 ends on the abstract hold at 306; S2 starts on the same frame (no jump)
   peelTo: 400, // glyph flight + dive + short fiber macro
+  peelRate: 0.57,
   get peelDur() {
-    return (this.peelTo - this.peelFrom) / FPS;
+    return (this.peelTo - this.peelFrom) / (FPS * this.peelRate);
   },
   pullDur: 1.2,
   noiseDur: 0.6,
@@ -721,7 +722,7 @@ export class PaperFlight {
   /** Render state for S2 at `t` seconds (peel → pull-back → noise → resolve). */
   setS2(t: number): void {
     this.s2 = t;
-    const f = Math.min(S2.peelTo, S2.peelFrom + t * FPS);
+    const f = Math.min(S2.peelTo, S2.peelFrom + t * FPS * S2.peelRate);
     this.frame = f;
     this.compose(f, t);
   }
@@ -748,7 +749,7 @@ export class PaperFlight {
       g.visible = blurOn && strength > 0.05;
       this.applySheet(g.material, back);
       const gu = g.material.uniforms;
-      if (gu.opacity) gu.opacity.value = (0.22 - k * 0.06) * strength;
+      if (gu.opacity) gu.opacity.value = (0.13 - k * 0.035) * strength;
       if (gu.art) gu.art.value = this.page;
       if (gu.rimOn) gu.rimOn.value = 0;
     });

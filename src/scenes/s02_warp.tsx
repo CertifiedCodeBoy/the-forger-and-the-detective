@@ -27,6 +27,12 @@ function View() {
           <div className="s2-grain" />
         </>
       ) : null}
+      {en.s2.cues.map((cue, i) => (
+        <aside key={cue.title} className={'resolve-cue resolve-cue-' + i} data-resolve-cue>
+          <h2>{cue.title}</h2>
+          <p>{cue.line}</p>
+        </aside>
+      ))}
       <figure className="polaroid" data-polaroid>
         <img src={HERO} alt="" />
         <figcaption data-caption />
@@ -71,6 +77,9 @@ function polaroidIn(ctx: Ctx): gsap.core.Timeline {
     },
     0,
   );
+  tl.fromTo(ctx.layer.querySelectorAll('[data-resolve-cue]'), { opacity: 0 }, {
+    opacity: 1, duration: S2.polaroidDur, ease: motion.ease,
+  }, 0);
   tl.call(() => currentFlight()?.setFaceVisible(false));
   return tl;
 }
@@ -195,7 +204,7 @@ export const s02: SceneDef = {
         duration: 0.6,
         ease: motion.ease,
       });
-      tl.to([canvas, q(ctx, '[data-video]')].filter(Boolean), { opacity: 0, duration: 0.4, ease: motion.ease }, 0);
+      tl.to([canvas, q(ctx, '[data-video]'), ...ctx.layer.querySelectorAll('[data-resolve-cue]')].filter(Boolean), { opacity: 0, duration: 0.4, ease: motion.ease }, 0);
       ctx.track(tl);
     });
   },
