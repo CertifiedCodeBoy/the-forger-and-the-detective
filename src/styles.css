@@ -274,9 +274,9 @@ body.debug .todo-pdf {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 473.5px; /* 62% of 1080 at A4 ratio 1:1.4142 */
+  width: 517.4px; /* 62% of 1080 at the PDF's page ratio, US Letter 612:792 */
   height: 669.6px;
-  margin-left: -236.75px;
+  margin-left: -258.7px;
   margin-top: -334.8px;
 }
 .s1-breathe {

@@ -5,10 +5,11 @@ export const en = {
   title: 'The Forger & The Detective',
   thesis:
     "A GAN trains a detective alongside its forger. The real world doesn't — it meets forgers it has never seen.",
+  // Copied from assets/paper.pdf page 1 (arXiv v2 header). Authors left out on purpose; `why` still to fill.
   paperA: {
-    title: '',
-    venue: '',
-    year: '',
+    title: 'Analyzing and Improving the Image Quality of StyleGAN',
+    venue: 'arXiv:1912.04958v2 [cs.CV]',
+    year: '2020',
     why: '',
   },
   demo: {
