@@ -7,7 +7,7 @@ Synthetic faces only; real images appear only as samples from a properly license
 
 | Path | What | Source | License | Seed |
 |---|---|---|---|---|
-| `public/demo/manifest.json`, `public/demo/img/*.jpg` | **Mock** manifest: 72 placeholder images (gradient + label text, no faces), mock scores | `tools/make_mock_manifest.py` | generated, no third-party data | 7 |
+| `public/demo/manifest.json`, `public/demo/img/*.jpg` | **Mock** manifest: 72 placeholder images (grey gradient + blurred portrait oval + sample id, no real faces, no class hint), mock scores | `tools/make_mock_manifest.py` | generated, no third-party data | 7 |
 
 ## To record (experiment stream)
 

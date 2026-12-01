@@ -37,7 +37,6 @@ MEAN = {
     ("v2", "sg2"): {"clean": 0.93, "jpeg75": 0.85, "blur1.0": 0.83},
     ("v2", "diff"): {"clean": 0.55, "jpeg75": 0.50, "blur1.0": 0.48},
 }
-HUE = {"real": (31, 79, 216), "sg2": (228, 87, 46), "diff": (255, 61, 129)}
 
 
 def clamp01(x: float) -> float:
@@ -56,26 +55,31 @@ def apply_condition(img: Image.Image, cond: str) -> Image.Image:
 
 
 def make_image(rng: random.Random, group: str, label: str, cond: str, sid: str) -> Image.Image:
-    base = HUE[group]
-    top = tuple(min(255, int(c * 0.55 + rng.randint(0, 60))) for c in base)
-    bot = tuple(int(c * 0.18) for c in base)
-    img = Image.new("RGB", (SIZE, SIZE))
+    """Neutral photo-grey placeholder: tonal gradient, a soft portrait oval, the sample id.
+    Deliberately carries no real/fake hint, so it also works for the hidden-label round."""
+    del group, label
+    tone = rng.randint(70, 150)
+    tilt = rng.uniform(-0.35, 0.35)
+    img = Image.new("L", (SIZE, SIZE))
     px = img.load()
     assert px is not None
     for y in range(SIZE):
-        t = y / (SIZE - 1)
-        row = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
         for x in range(SIZE):
-            px[x, y] = row
-    d = ImageDraw.Draw(img)
-    big = ImageFont.load_default(size=44)
-    small = ImageFont.load_default(size=20)
-    d.text((SIZE / 2, 40), "MOCK", font=small, fill=(255, 255, 255), anchor="mm")
-    d.text((SIZE / 2, SIZE / 2 - 10), label.upper(), font=big, fill=(255, 255, 255), anchor="mm")
-    sub = "real" if group == "real" else group
-    d.text((SIZE / 2, SIZE / 2 + 36), f"{sub} · {cond}", font=small, fill=(235, 235, 235), anchor="mm")
-    d.text((SIZE / 2, SIZE - 30), sid, font=small, fill=(220, 220, 220), anchor="mm")
-    return apply_condition(img, cond)
+            t = (y + tilt * (x - SIZE / 2)) / SIZE
+            px[x, y] = max(0, min(255, int(tone + 70 * (0.5 - t))))
+    face = Image.new("L", (SIZE, SIZE), 0)
+    d = ImageDraw.Draw(face)
+    cx, cy = SIZE / 2 + rng.uniform(-14, 14), SIZE * 0.46 + rng.uniform(-8, 8)
+    w, h = rng.uniform(70, 86), rng.uniform(92, 108)
+    d.ellipse([cx - w, cy - h, cx + w, cy + h], fill=255)
+    d.ellipse([cx - w * 1.9, SIZE * 0.86, cx + w * 1.9, SIZE * 1.5], fill=255)  # shoulders
+    face = face.filter(ImageFilter.GaussianBlur(10))
+    lighter = Image.new("L", (SIZE, SIZE), min(255, tone + 70))
+    img = Image.composite(lighter, img, face)
+    rgb = Image.merge("RGB", (img, img.point(lambda v: max(0, v - 3)), img.point(lambda v: max(0, v - 8))))
+    ImageDraw.Draw(rgb).text((12, SIZE - 14), f"mock {sid}", font=ImageFont.load_default(size=16),
+                             fill=(245, 245, 240), anchor="ls")
+    return apply_condition(rgb, cond)
 
 
 def average_precision(labels: list[int], scores: list[float]) -> float:

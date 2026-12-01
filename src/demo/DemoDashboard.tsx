@@ -6,49 +6,49 @@ import { Tile } from './tile';
 import { Gauge } from './gauge';
 import { ElapsedClock } from '../ui/Timer';
 
-// "Catch the Fake" (HANDOFF §5). CP1: static 3-column skeleton from the manifest. No animation, no keys.
-// Look: the robotics-talk "three colours" system — cobalt field, white cards, ink, red as the sparing accent.
-// Real = cobalt (the detective), fake = red (the forger).
+// "Catch the Fake" (HANDOFF §5). CP1: static skeleton from the manifest. No animation, no keys.
+// Three colours: evidence-yellow field, ink, paper; violet marks only the forger
+// (fake verdicts, the never-seen generator, misses). The photo under test breaks out of its ink slab.
 
 const t = en.demo;
+const condName = (id: string) => t.conditions[id] ?? id;
 
 function fmtPct(v: number | undefined): string {
   return v === undefined ? '—' : `${(v * 100).toFixed(1)}%`;
 }
 
-function Chip({ label, active }: { label: string; active?: boolean }) {
-  return <span className={`ds-chip${active ? ' active' : ''}`}>{label}</span>;
+function Option({ label, note, active, forger }: { label: string; note?: string; active?: boolean; forger?: boolean }) {
+  return (
+    <li className={`ev-opt${active ? ' active' : ''}`}>
+      <span className="ev-opt-label">{label}</span>
+      {note ? <span className={`ev-opt-note${forger ? ' forger' : ''}`}>{note}</span> : null}
+    </li>
+  );
 }
 
-function Card({ tag, children, className = '' }: { tag: string; children: ReactNode; className?: string }) {
+function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className={`ds-card ${className}`}>
-      <h3 className="ds-tag">{tag}</h3>
-      {children}
+    <div className="ev-group">
+      <h3 className="ev-label">{label}</h3>
+      <ul className="ev-opts">{children}</ul>
     </div>
   );
 }
 
-interface Cell {
-  key: string;
-  gen: 'seen' | 'unseen';
-  cond: string;
-  metric: Metric | undefined;
-}
-
-function accuracyCells(m: Manifest, detector: string): Cell[] {
+function matrix(m: Manifest, detector: string) {
   const seen = m.generators.find((g) => g.seen);
   const unseen = m.generators.find((g) => !g.seen);
   const clean = m.conditions.find((c) => c === 'clean');
   const jpeg = m.conditions.find((c) => c.startsWith('jpeg'));
-  const find = (gen: string | undefined, cond: string | undefined) =>
+  const find = (gen: string | undefined, cond: string | undefined): Metric | undefined =>
     m.metrics.find((r) => r.detector === detector && r.generator === gen && r.condition === cond);
-  return [
-    { key: 'sc', gen: 'seen', cond: 'clean', metric: find(seen?.id, clean) },
-    { key: 'sj', gen: 'seen', cond: 'jpeg', metric: find(seen?.id, jpeg) },
-    { key: 'uc', gen: 'unseen', cond: 'clean', metric: find(unseen?.id, clean) },
-    { key: 'uj', gen: 'unseen', cond: 'jpeg', metric: find(unseen?.id, jpeg) },
-  ];
+  return {
+    cols: [clean, jpeg].map((c) => (c ? condName(c) : '—')),
+    rows: [
+      { key: 'seen', label: t.seenRow, forger: false, cells: [find(seen?.id, clean), find(seen?.id, jpeg)] },
+      { key: 'unseen', label: t.unseenRow, forger: true, cells: [find(unseen?.id, clean), find(unseen?.id, jpeg)] },
+    ],
+  };
 }
 
 function Dashboard({ m, talkStart }: { m: Manifest; talkStart: number | null }) {
@@ -58,96 +58,108 @@ function Dashboard({ m, talkStart }: { m: Manifest; talkStart: number | null }) 
     .filter((s) => s.condition === 'clean' && (s.label === 'real' || s.generator === seenGen?.id))
     .slice(0, 8);
   const spotlight = strip[0];
-  const cells = detector ? accuracyCells(m, detector.id) : [];
+  const mx = detector ? matrix(m, detector.id) : null;
 
   return (
-    <div className="demo ds">
-      <header className="ds-header">
-        <span className="ds-title">{t.header}</span>
-        <span className="ds-chip ink">{t.replay}</span>
-        <span className="ds-clock">
+    <div className="demo ev">
+      <header className="ev-top">
+        <h1 className="ev-title">{t.header}</h1>
+        <span className="ev-mode">{t.replay}</span>
+        <span className="ev-clock">
           <ElapsedClock start={talkStart} />
         </span>
       </header>
 
-      <section className="demo-col demo-left">
-        <Card tag={t.source}>
-          <ul className="ds-sources">
-            <li>
-              <span className="ds-radio" />
-              <span className="ds-src-name">{t.real}</span>
-            </li>
-            {m.generators.map((g) => (
-              <li key={g.id} className={g.id === seenGen?.id ? 'active' : ''}>
-                <span className="ds-radio" />
-                <span className="ds-src-name">{g.name}</span>
-                <span className={`ds-pill ${g.seen ? 'cobalt' : 'red'}`}>{g.seen ? t.seen : t.unseen}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card tag={t.condition}>
-          <div className="ds-chips">
-            {m.conditions.map((c) => (
-              <Chip key={c} label={c} active={c === 'clean'} />
-            ))}
-          </div>
-        </Card>
-      </section>
-
-      <section className="demo-col demo-center">
-        <div className="ds-spotlight">{spotlight ? <Tile sample={spotlight} size={556} /> : null}</div>
-        <div className="ds-filmstrip">
-          {strip.map((s) => (
-            <Tile key={s.id} sample={s} size={142} />
+      <aside className="ev-controls">
+        <Group label={t.source}>
+          <Option label={t.real} />
+          {m.generators.map((g) => (
+            <Option
+              key={g.id}
+              label={g.name}
+              note={g.seen ? t.seen : t.unseen}
+              forger={!g.seen}
+              active={g.id === seenGen?.id}
+            />
           ))}
-        </div>
-      </section>
-
-      <section className="demo-col demo-right">
-        <div className="ds-chips ds-tabs">
+        </Group>
+        <Group label={t.condition}>
+          {m.conditions.map((c) => (
+            <Option key={c} label={condName(c)} active={c === 'clean'} />
+          ))}
+        </Group>
+        <Group label={t.detector}>
           {m.detectors.map((d, i) => (
-            <Chip key={d.id} label={`${d.id} · ${d.name}`} active={i === 0} />
+            <Option key={d.id} label={d.name} active={i === 0} />
           ))}
+        </Group>
+      </aside>
+
+      <section className="ev-exhibit">
+        <div className="ev-slab">
+          <p className="ev-idle">{t.idle}</p>
         </div>
-        <Card tag={t.gauge} className="ds-gauge-card">
-          <Gauge />
-        </Card>
-        <Card tag={t.accuracy}>
-          {cells.map((c) => (
-            <div className="ds-bar" key={c.key}>
-              <span className="ds-bar-label">
-                <span className={`ds-dot ${c.gen === 'seen' ? 'cobalt' : 'red'}`} />
-                {c.gen} · {c.cond}
-              </span>
-              <span className="ds-track">
-                <span className="ds-fill" style={{ transform: `scaleX(${c.metric?.acc ?? 0})` }} />
-              </span>
-              <span className="ds-num">{fmtPct(c.metric?.acc)}</span>
-            </div>
-          ))}
-        </Card>
-        <Card tag={t.humans}>
-          <div className="ds-scores">
-            <div>
-              <b>{t.humansLabel}</b>
-              <span className="ds-big">—</span>
-            </div>
-            <span className="ds-vs">VS</span>
-            <div>
-              <b>{t.machineLabel}</b>
-              <span className="ds-big">—</span>
-            </div>
-          </div>
-        </Card>
+        <div className="ev-photo">{spotlight ? <Tile sample={spotlight} size={600} /> : null}</div>
       </section>
+
+      <section className="ev-readout">
+        <div className="ev-block">
+          <h3 className="ev-label">{t.gauge}</h3>
+          <Gauge />
+        </div>
+        {mx ? (
+          <div className="ev-block">
+            <h3 className="ev-label">{t.accuracy}</h3>
+            <table className="ev-matrix">
+              <thead>
+                <tr>
+                  <th />
+                  {mx.cols.map((c) => (
+                    <th key={c} scope="col">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {mx.rows.map((r) => (
+                  <tr key={r.key} className={r.forger ? 'forger' : ''}>
+                    <th scope="row">{r.label}</th>
+                    {r.cells.map((c, i) => (
+                      <td key={i}>{fmtPct(c?.acc)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+        <div className="ev-block">
+          <h3 className="ev-label">{t.humans}</h3>
+          <div className="ev-score">
+            <span>{t.humansLabel}</span>
+            <b>0</b>
+            <span>{t.machineLabel}</span>
+            <b>0</b>
+          </div>
+        </div>
+      </section>
+
+      <ol className="ev-strip">
+        {strip.map((s, i) => (
+          <li key={s.id} className={s.id === spotlight?.id ? 'selected' : ''}>
+            <Tile sample={s} size={150} />
+            <span className="ev-tag">{i + 1}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
 export function DemoDashboard({ talkStart }: { talkStart: number | null }) {
   const st = useManifest();
-  if (st.status !== 'ok') return <div className="demo ds demo-empty">{st.status === 'loading' ? '…' : '—'}</div>;
+  if (st.status !== 'ok') return <div className="demo ev ev-empty">{st.status === 'loading' ? '…' : '—'}</div>;
   return <Dashboard m={st.manifest} talkStart={talkStart} />;
 }
 
