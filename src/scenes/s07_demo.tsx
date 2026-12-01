@@ -5,7 +5,7 @@ import { fadeOutLayer, motion, type SceneDef, type SceneViewProps } from '../eng
 // S7 DEMO "Catch the Fake" (HANDOFF §5). CP1: static skeleton.
 
 function View({ nav }: SceneViewProps) {
-  return <DemoDashboard talkStart={nav.talkStart} />;
+  return <DemoDashboard talkStart={nav.talkStart} inactive={nav.grid || nav.screen !== 'none'} />;
 }
 
 export const s07: SceneDef = {

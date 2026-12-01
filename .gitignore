@@ -17,3 +17,5 @@ motion/paper-flight/Paper Flight (DexWM reference).blend
 public/paper/*.png
 public/paper/*.json
 !public/paper/stylegan-architecture.png
+!public/paper/detector-title.png
+!public/paper/detector-generalization.png

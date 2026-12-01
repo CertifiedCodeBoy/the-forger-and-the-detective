@@ -35,15 +35,26 @@ export const en = {
   },
   // S5 title card, Part B (ADDENDUM_01 §E4).
   s5: {
+    title: 'CNN-generated images are surprisingly easy to spot… for now',
     citation: 'Wang et al., CVPR 2020 (oral)',
     arxiv: 'arXiv 1912.11035',
   },
   // S6 last line, Part B (ADDENDUM_01 §E5). Static text, then straight into the demo.
   s6: {
+    beats: [
+      { title: 'Can a detector trained on one generator catch others?', line: 'Train on ProGAN. Evaluate on other CNN generators.' },
+      { title: 'Training the detective', line: 'Fine-tune an ImageNet-pretrained ResNet-50 on real and ProGAN-generated images.' },
+      { title: 'Blur + JPEG', line: 'Add Gaussian blur and JPEG compression during training to help the detector handle post-processing.' },
+      { title: 'Cross-generator generalization', line: 'Table 2 · Average precision across CNN generators' },
+      { title: 'Surprisingly easy to spot… for now', line: 'The detector can generalize across CNN generators, especially with the right training data and augmentation.' },
+    ],
     last: 'These detectors were built for CNN generators. Newer generators work differently: diffusion.',
   },
   // S8 wrap footnote (ADDENDUM_01 §E6). Small, but ≥ 18 px.
   s8: {
+    title: 'Thank you / Questions',
+    limit: 'These measurements cover the generators and image conditions in this experiment.',
+    ethics: 'All faces shown are synthetic; no real person’s photo was altered.',
     footnote: 'Later work: Ricker et al. 2022 (arXiv 2210.14571); Bernabeu-Pérez et al. 2024 (arXiv 2409.14128).',
   },
   // Appendix B additions (ADDENDUM_01 §E7). Presenter notes only, never on a slide.

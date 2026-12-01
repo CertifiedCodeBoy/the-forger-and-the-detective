@@ -76,23 +76,30 @@ function polaroidIn(ctx: Ctx): gsap.core.Timeline {
 }
 
 /** ?record=1: capture the realtime canvas while the timeline runs; download the fallback .webm. */
-function startRecording(ctx: Ctx): (() => void) | null {
+function startRecording(ctx: Ctx): ((download?: boolean) => void) | null {
   const canvas = ctx.stage.renderer.domElement;
   if (typeof MediaRecorder === 'undefined') return null;
   const type = ['video/webm;codecs=vp9', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
   if (!type) return null;
-  const rec = new MediaRecorder(canvas.captureStream(60), { mimeType: type, videoBitsPerSecond: 16e6 });
+  const stream = canvas.captureStream(60);
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 16e6 });
+  let save = true;
   const chunks: Blob[] = [];
   rec.ondataavailable = (e) => chunks.push(e.data);
   rec.onstop = () => {
+    stream.getTracks().forEach(track => track.stop());
+    if (!save || !chunks.length) return;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
     a.download = 'warp.webm';
     a.click();
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   rec.start();
-  return () => {
-    if (rec.state === 'recording') rec.stop();
+  return (download = true) => {
+    if (rec.state !== 'recording') return;
+    save = download;
+    rec.stop();
   };
 }
 
@@ -114,6 +121,7 @@ function realtime(ctx: Ctx, f: PaperFlight): void {
     return;
   }
   const stop = flags.record && ctx.entry === 'forward' ? startRecording(ctx) : null;
+  if (stop) tl.eventCallback('onInterrupt', () => stop(false));
   tl.to(prog, { t: S2.polaroidAt, duration: S2.polaroidAt, ease: 'none', onUpdate: apply });
   tl.call(() => {
     stop?.();
@@ -133,7 +141,7 @@ function video(ctx: Ctx, f: PaperFlight): void {
   const v = q<HTMLVideoElement>(ctx, '[data-video]');
   let fell = false;
   const fallback = () => {
-    if (fell) return;
+    if (fell || !ctx.layer.isConnected) return;
     fell = true;
     console.warn(`[S2] ${VIDEO} unavailable, using realtime`);
     v?.remove();

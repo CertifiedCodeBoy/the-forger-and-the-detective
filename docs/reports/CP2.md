@@ -13,6 +13,7 @@ test:   Open S1 and advance to the title and abstract. Advance into S2, use Shif
         cp2/08-title.jpg       Title hold
         cp2/09-polaroid.jpg    Resolved placeholder
 known:  The shipped source PDF page contains no figures to dissolve. Glyphs inherit the shared score's stagger from the abstract target. The hero portrait is an illustration pending the experiment export.
+        The production preview downloaded a WebM from the recording mode and restored the Polaroid after backward navigation.
         Presentation-machine FPS and falling-paper feel remain open. Headless Chrome renders the key states without JavaScript errors. This does not measure projector performance.
 asks:   DEFAULT 2400 tunnel words. DEFAULT 18 px caption to match the talk's text floor. DEFAULT paper fills 90% of the frame height.
 next:   CP3 continues with GAN beats and the Act II handoff.
