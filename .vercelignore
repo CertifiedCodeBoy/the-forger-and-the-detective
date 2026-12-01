@@ -1,0 +1,10 @@
+/assets
+/colab
+/docs
+/motion
+/tools
+/.claude
+/.vite
+/dist
+/node_modules
+.env*
