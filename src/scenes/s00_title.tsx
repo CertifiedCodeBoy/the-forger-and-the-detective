@@ -7,6 +7,10 @@ import { motion, type SceneDef } from '../engine/sceneManager';
 // S0 Title (HANDOFF §4.6). Idle: faint drifting letters. One click → title exits up → S1.
 
 const DRIFT_COUNT = 38;
+const HIDDEN_CHANT = 'SUIIIII';
+const CHANT_DURATION = 16;
+const CHANT_GAP = 0.95;
+const CHANT_HEAD_START = 3.4;
 
 function rng(seed: number): () => number {
   let s = seed >>> 0;
@@ -22,7 +26,7 @@ function rng(seed: number): () => number {
 const driftLetters = (() => {
   const r = rng(11);
   const pool = en.title.replace(/[^A-Za-z]/g, '');
-  return Array.from({ length: DRIFT_COUNT }, (_, i) => ({
+  const background = Array.from({ length: DRIFT_COUNT - HIDDEN_CHANT.length }, (_, i) => ({
     key: i,
     c: pool[Math.floor(r() * pool.length)] ?? 'G',
     x: r() * 1820 + 20,
@@ -30,9 +34,23 @@ const driftLetters = (() => {
     dx: (r() - 0.5) * 100,
     rot: (r() - 0.5) * 24,
     dur: 10 + r() * 13,
-    phase: r(),
+    delay: -r() * 16,
     stillY: r() * 980,
   }));
+  // Keep one shared fall speed. Release each glyph a little later so it
+  // reads in order at any fixed point in the lane, even across repeats.
+  const chant = Array.from(HIDDEN_CHANT, (c, index) => ({
+    key: background.length + index,
+    c,
+    x: 260 + (r() - 0.5) * 34,
+    size: 37 + r() * 18,
+    dx: -18,
+    rot: (r() - 0.5) * 14,
+    dur: CHANT_DURATION,
+    delay: index * CHANT_GAP - CHANT_HEAD_START,
+    stillY: r() * 980,
+  }));
+  return [...background, ...chant];
 })();
 
 function creditLine(): string {
@@ -52,7 +70,7 @@ function View() {
                 left: l.x,
                 '--still-y': l.stillY + 'px',
                 fontSize: l.size,
-                animationDelay: `${-l.phase * l.dur}s`,
+                animationDelay: `${l.delay}s`,
                 '--dx': `${l.dx}px`,
                 '--rot': `${l.rot}deg`,
                 '--dur': `${l.dur}s`,
