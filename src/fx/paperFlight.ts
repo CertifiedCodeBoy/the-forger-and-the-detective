@@ -485,7 +485,7 @@ export class PaperFlight {
       loadTexture(`${BASE}page.png`),
       loadTexture(`${BASE}lifted.png`),
       loadTexture(`${BASE}fibers.jpg`),
-      fetch(`${import.meta.env.BASE_URL}paper/vocab.json`)
+      fetch(`${BASE}vocab.json`)
         .then((r) => (r.ok ? (r.json() as Promise<Vocab>) : null))
         .catch(() => null),
     ]);
@@ -755,7 +755,8 @@ export class PaperFlight {
 
     // Page texture swaps to the clean sheet when the ink lifts (frame 300, as in Blender).
     const su = this.sheet.material.uniforms;
-    if (su.art) su.art.value = frame < 300 ? this.page : this.lifted;
+    const peeling = t !== null && frame >= 307;
+    if (su.art) su.art.value = peeling ? this.lifted : this.page;
     if (su.rimOn) su.rimOn.value = fx['upg.rimSheen'] ? 1 : 0;
 
     let camRow = cam;
@@ -787,7 +788,7 @@ export class PaperFlight {
     const dist = this.applyCamera(camRow, sway);
 
     // Ink: visible from frame 300; fades while the camera pulls back.
-    this.ink.visible = frame >= 300 && inkOpacity > 0;
+    this.ink.visible = peeling && inkOpacity > 0;
     const iu = this.ink.material.uniforms;
     if (iu.frame) iu.frame.value = frame;
     if (iu.opacity) iu.opacity.value = inkOpacity;
@@ -797,8 +798,8 @@ export class PaperFlight {
     // Tunnel: words beside the camera during the peel and dive.
     if (this.tunnel) {
       const env =
-        Math.min(1, Math.max(0, (frame - 302) / 20)) * Math.min(1, Math.max(0, (380 - frame) / 18));
-      const on = fx['upg.tunnel'] && !flags.calm && env > 0 && (t === null || t < S2.pullAt);
+        Math.min(1, Math.max(0, (frame - 306) / 16)) * Math.min(1, Math.max(0, (380 - frame) / 18));
+      const on = t !== null && fx['upg.tunnel'] && !flags.calm && env > 0 && t < S2.pullAt;
       this.tunnel.visible = on;
       const tu = this.tunnel.material.uniforms;
       if (tu.opacity) tu.opacity.value = env;

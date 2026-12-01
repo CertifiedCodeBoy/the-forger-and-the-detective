@@ -58,6 +58,7 @@ const info = (layer: HTMLElement) => layer.querySelectorAll('[data-info]');
 function showFlight(ctx: Ctx, fade: boolean): void {
   const canvas = ctx.stage.renderer.domElement;
   const on = (f: PaperFlight) => {
+    if (!ctx.layer.isConnected) return;
     f.setVisible(true);
     apply();
   };

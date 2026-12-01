@@ -17,3 +17,5 @@ Synthetic faces only; real images appear only as samples from a properly license
 | `fake_seen/train`, `fake_seen/test` | | | | |
 | `fake_unseen/test` | | | | |
 | `public/demo/hero_fake.png` | | | | |
+
+The face reveal uses a locally drawn synthetic illustration in `public/demo/hero_fake.png` until the experiment supplies its own generated sample.

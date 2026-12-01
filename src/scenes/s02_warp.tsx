@@ -160,7 +160,14 @@ export const s02: SceneDef = {
   View,
   enter(ctx) {
     gsap.set(ctx.stage.renderer.domElement, { opacity: 1 });
-    const run = (f: PaperFlight) => (flags.warp === 'video' && ctx.entry === 'forward' ? video(ctx, f) : realtime(ctx, f));
+    const run = (f: PaperFlight) => {
+      if (!ctx.layer.isConnected) return;
+      if (flags.warp === 'video' && ctx.entry === 'forward') video(ctx, f);
+      else {
+        realtime(ctx, f);
+        if (ctx.entry === 'back') ctx.finishAll();
+      }
+    };
     const f = currentFlight();
     if (f) run(f);
     else void loadFlight(ctx.stage).then(run, () => undefined);
