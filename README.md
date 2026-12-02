@@ -15,11 +15,21 @@ An interactive presentation about how GANs make faces that never existed, and ho
 
 ## Screenshots
 
+### The forger: GANs and StyleGAN2
+
 | How a GAN works | The minimax game |
 |---|---|
 | ![GAN diagram](docs/screenshots/gan.jpg) | ![Minimax](docs/screenshots/minimax.jpg) |
 | **What StyleGAN2 changed** | **Draggable before/after** |
 | ![StyleGAN2 fixes](docs/screenshots/fixes.jpg) | ![Slider](docs/screenshots/slider.jpg) |
+
+### The detective: spotting generated images
+
+| One training generator | Cross-generator results |
+|---|---|
+| ![Detector training setup](docs/screenshots/detector-setup.jpg) | ![Average precision table](docs/screenshots/detector-results.jpg) |
+| **Blur and JPEG robustness** | **Frequency fingerprints** |
+| ![Robustness curves](docs/screenshots/detector-robustness.jpg) | ![Average spectra](docs/screenshots/detector-spectra.jpg) |
 
 ### The demo: catch the fake
 
