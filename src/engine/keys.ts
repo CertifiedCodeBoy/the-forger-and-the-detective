@@ -63,7 +63,7 @@ export function bindKeys(mgr: SceneManager, onFullscreen: () => void): () => voi
   };
   const onClick = (event: MouseEvent) => {
     if (mgr.getState().grid || !(event.target instanceof Element)) return;
-    if (event.target.closest('button,a,input,select,.lil-gui,.demo')) return;
+    if (event.target.closest('button,a,input,select,.lil-gui,.demo,.no-advance')) return;
     const layer = event.target.closest('.frame')?.querySelector('.layer');
     if (!layer) return;
     const bounds = layer.getBoundingClientRect();

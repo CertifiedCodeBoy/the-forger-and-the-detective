@@ -2,6 +2,7 @@
   "name": "forger-and-detective",
   "private": true,
   "version": "0.1.0",
+  "description": "Interactive presentation on StyleGAN2 and the detection of generated images",
   "type": "module",
   "scripts": {
     "dev": "vite",

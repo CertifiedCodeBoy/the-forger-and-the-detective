@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { en } from '../copy/en';
 import { motion, type Ctx, type SceneViewProps } from '../engine/sceneManager';
-import { burnCanvasSize, drawPrintBurn } from '../fx/printBurn';
+import { BURN_SECONDS, burnCanvasSize, drawPrintBurn, prepareBurn } from '../fx/printBurn';
 import { talkScene } from './talkScene';
 
 const copy = en.s3a;
@@ -42,16 +42,18 @@ export const s03a = {
     if (dir < 0 || ctx.calm) {
       gsap.set(exhibit, { x: n > 0 ? 640 : 0 });
       drawPrintBurn(print, flames, n === 2 ? 1 : 0, 0);
+      if (n === 1) setTimeout(() => prepareBurn(print, flames), 0);
       return;
     }
     if (n === 1) {
-      ctx.track(gsap.to(exhibit, { x: 640, duration: 0.6, ease: motion.ease }));
+      ctx.track(gsap.to(exhibit, { x: 640, duration: 0.6, ease: motion.ease, onComplete: () => prepareBurn(print, flames) }));
       return;
     }
+    prepareBurn(print, flames);
     const burn = { progress: 0 };
     ctx.track(gsap.to(burn, {
-      progress: 1, delay: 0.2, duration: 1.7, ease: 'power1.in',
-      onUpdate: () => drawPrintBurn(print, flames, burn.progress, burn.progress * 1.32),
+      progress: 1, delay: 0.2, duration: BURN_SECONDS, ease: 'none', // pacing lives in printBurn.ts
+      onUpdate: () => drawPrintBurn(print, flames, burn.progress, performance.now() / 1000),
     }));
   },
 };

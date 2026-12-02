@@ -11,21 +11,24 @@ import { Timer } from './ui/Timer';
 import { ManifestErrorOverlay } from './demo/DemoDashboard';
 import { useManifest } from './demo/store';
 import { s00 } from './scenes/s00_title';
+import { g1, g2, g4 } from './scenes/s00b_ganIntro';
 import { s01 } from './scenes/s01_paperA';
 import { s02 } from './scenes/s02_warp';
 import { s03a } from './scenes/s03a_forgerDetective';
 import { s03b } from './scenes/s03b_game';
 import { s03c } from './scenes/s03c_toy';
-import { s03d } from './scenes/s03d_stylegan2';
+import { s03d, s03d2 } from './scenes/s03d_stylegan2';
 import { s03e } from './scenes/s03e_results';
+import { s03e2 } from './scenes/s03e2_compare';
 import { s04 } from './scenes/s04_handoff';
 import { s05 } from './scenes/paperB/s05_paperB';
 import { s06 } from './scenes/paperB/s06_paperB';
 import { s08 } from './scenes/s08_wrap';
 import { s07 } from './scenes/s07_demo';
+import { sources } from './scenes/sources';
 
 // Scene order for the talk.
-const mgr = new SceneManager([s00, s01, s02, s03a, s03b, s03c, s03d, s03e, s04, s05, s06, s07, s08]);
+const mgr = new SceneManager([s00, g1, g2, s03b, s03c, g4, s01, s02, s03a, s03d, s03d2, s03e, s03e2, s04, s05, s06, s07, sources, s08]);
 /** Scenes that show the paper-flight layer on the stage. */
 const FLIGHT_SCENES = new Set(['S1', 'S2']);
 
